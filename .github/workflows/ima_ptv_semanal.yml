@@ -63,7 +63,18 @@ jobs:
             echo "Nada novo para commitar."
           else
             git commit -m "Automated update: embarques de banana (PTV IMA-MG)"
-            git push
+            # 23/11 e 30/11/2026: o cron do GitHub atrasou ~12 h e esta coleta rodou no
+            # mesmo minuto da collect_prices, que gravou em main antes — o push simples
+            # foi recusado ("fetch first") e o dado da segunda não chegou ao repo nem ao
+            # ERP. Mesmo laço da fábrica do boletim (lá a espera é fixa de 5 s; aqui
+            # cresce 10 s → 20 s, regra A6): traz o que chegou e tenta de novo.
+            OK=0
+            for T in 1 2 3; do
+              if git pull --rebase -q origin main && git push; then OK=1; break; fi
+              echo "push falhou (tentativa $T de 3)"
+              if [ "$T" -lt 3 ]; then sleep $((T * 10)); fi
+            done
+            [ "$OK" = "1" ] || exit 1
           fi
 
       - name: Enviar série para o ERP (mercado_precos)

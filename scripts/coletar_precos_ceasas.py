@@ -283,7 +283,8 @@ def links_pr(html: str) -> dict:
 def links_rj_anos(html_cotacao: str) -> dict:
     """{ano: url do índice anual} a partir da página "Cotação" do CEASA-RJ (links cujo texto é só o ano)."""
     return {int(ano): urljoin('https://www.rj.gov.br/', href)
-            for href, ano in re.findall(r'<a[^>]*href="([^"]*node/\d+)"[^>]*>\s*(20\d\d)\s*</a>', html_cotacao)}
+            for href, ano in re.findall(r'<a[^>]*href="([^"]*node/\d+)"[^>]*>(?:\s|<[^>]+>)*(20\d\d)(?:\s|<[^>]+>)*</a>',
+                                        html_cotacao)}
 
 
 def links_rj_meses(html_indice: str) -> dict:
@@ -390,7 +391,7 @@ def ultima_cotacao(obter, hoje: date, nome: str, pausa: float = PAUSA) -> dict:
             return x
         except ErroRede:
             raise
-        except ErroFonte as e:
+        except (ErroFonte, ValueError) as e:   # ValueError: preço ou data com texto ("-", "&nbsp;") — só este dia
             motivos.append(f'{dia.strftime("%d/%m")}: {e}')
             time.sleep(pausa)
     raise ErroFonte(f'{nome}: nenhuma cotação de {(hoje - timedelta(days=DIAS_FRESCO)).strftime("%d/%m")} a '
@@ -427,9 +428,13 @@ def links_rj_periodo(rede: Rede, de: date, ate: date, log=print) -> dict:
     """{dia: url do PDF} dos boletins do CEASA-RJ publicados entre `de` e `ate` (pode atravessar meses e anos).
     Ano cujo índice a CEASA-RJ ainda não publicou (começo de janeiro) fica de fora com aviso; nenhum boletim no
     período inteiro é erro."""
-    anos = links_rj_anos(rede.get(URL_RJ_COTACAO).decode('utf-8', 'replace'))
+    try:   # a página "Cotação" fora do ar ou mudada não pode derrubar o Rio enquanto o endereço fixo responde
+        anos = links_rj_anos(rede.get(URL_RJ_COTACAO).decode('utf-8', 'replace'))
+    except ErroFonte as e:
+        log(f'  CEASA-RJ: a página "Cotação" não abriu ({e}) — usando o endereço fixo')
+        anos = {}
     if not anos:
-        log('  CEASA-RJ: a página "Cotação" veio sem a lista de anos (mudou?) — usando o endereço fixo')
+        log('  CEASA-RJ: sem a lista de anos da página "Cotação" — usando o endereço fixo')
     indices = {**RJ_INDICE_ANO, **anos}
     links, mes = {}, date(de.year, de.month, 1)
     while mes <= ate:
@@ -509,12 +514,12 @@ def recompor_mes(rede: Rede, mes: str, log=print) -> list:
                 raise ErroFonte(f'pedido {dia.isoformat()}, veio {x["data_cotacao"].isoformat()}')
             cots.append(x)
             log(f'  BH {dia.isoformat()}: R$ {x["preco_kg"]:.2f}')
-        except ErroFonte as e:
+        except (ErroFonte, ValueError) as e:
             log(f'  BH {dia.isoformat()}: sem cotação ({e})')
         time.sleep(PAUSA)   # boletim é gerado na hora pelo banco deles — sem pressa
 
-    def links_rj_mes() -> dict:
-        return links_rj_periodo(rede, date(ano, m, 1), date(ano, m, monthrange(ano, m)[1]))
+    def links_rj_mes() -> dict:   # log repassado: no --recompor a saída padrão é o próprio CSV
+        return links_rj_periodo(rede, date(ano, m, 1), date(ano, m, monthrange(ano, m)[1]), log=log)
 
     def links_pr_mes() -> dict:
         return links_pr(rede.get(URL_PR_ANO.format(ano=ano)).decode('utf-8', 'replace'))
@@ -532,7 +537,7 @@ def recompor_mes(rede: Rede, mes: str, log=print) -> list:
                     raise ErroFonte(f'PDF de {dia.isoformat()} traz {x["data_cotacao"].isoformat()} por dentro')
                 cots.append(x)
                 log(f'  {nome} {dia.isoformat()}: R$ {x["preco_kg"]:.2f}')
-            except ErroFonte as e:
+            except (ErroFonte, ValueError) as e:
                 log(f'  {nome} {dia.isoformat()}: fora ({e})')
     return sorted(cots, key=lambda x: (x['data_cotacao'], PRIORIDADE.index(x['ceasa'])))
 
@@ -555,7 +560,7 @@ def coletar_tudo(rede: Rede, hoje: date) -> list:
                 cots.extend(lidas)
                 for x in lidas:
                     print(f'  {nome}: {x["ceasa"]} R$ {x["preco_kg"]:.2f} ({x["data_cotacao"].isoformat()})')
-            except ErroFonte as e:
+            except (ErroFonte, ValueError) as e:   # uma praça com número estragado não derruba a coleta do dia
                 print(f'  FONTE FALHOU — {nome}: {e}')
 
     # ordem importa no empate de data: o Rio do PDF lido aqui (só funciona fora do GitHub), depois o que o PC mandou
@@ -599,15 +604,16 @@ def so_rio(rede: Rede, arq: Path, hoje: date, execucao: str) -> None:
                 raise ErroFonte(f'preço fora da faixa (R$ {x["preco_kg"]})')
             serie = atualizar_serie_rio(serie, x)
             lidos.append(x)
-        except ErroFonte as e:
+        except (ErroFonte, ValueError) as e:
             falhas.append(f'{dia.isoformat()}: {e}')
     for f in falhas:
         print(f'[{execucao}] não lido {f}')
+    if lidos:   # o que foi lido fica gravado mesmo se o mais novo falhar (a rodada ainda sai com erro)
+        arq.parent.mkdir(parents=True, exist_ok=True)
+        arq.write_text('\n'.join(linhas_csv(serie)) + '\n', encoding='utf-8')
     if not lidos or lidos[-1]['data_cotacao'] != dias[-1]:
-        print(f'[{execucao}] fim: FALHOU')
+        print(f'[{execucao}] fim: FALHOU' + (f' (gravados {len(lidos)} dias repescados)' if lidos else ''))
         sys.exit(f'RIO: o boletim mais novo ({dias[-1].isoformat()}) não foi lido')
-    arq.parent.mkdir(parents=True, exist_ok=True)
-    arq.write_text('\n'.join(linhas_csv(serie)) + '\n', encoding='utf-8')
     repescados = [x['data_cotacao'].isoformat() for x in lidos[:-1]]
     x = lidos[-1]
     print(f'[{execucao}] fim: OK — Rio R$ {x["preco_kg"]:.2f} ({x["data_cotacao"].isoformat()}), série com {len(serie)} dias'

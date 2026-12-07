@@ -145,6 +145,14 @@ class TestUltimaCotacao(unittest.TestCase):
         with self.assertRaises(c.ErroFonte):
             c.ultima_cotacao(obter, date(2026, 12, 7), 'BH', pausa=0)
 
+    def test_preco_com_texto_no_lugar_do_numero_so_perde_aquele_dia(self):
+        # ponto da revisão de 07/12: um "-" no preço comum virava ValueError e derrubava a coleta do dia inteira
+        def obter(dia):
+            if dia == date(2026, 12, 7):
+                c.num_br('-')
+            return cot('Belo Horizonte (CEASAMINAS)', 5.0, dia)
+        self.assertEqual(c.ultima_cotacao(obter, date(2026, 12, 7), 'BH', pausa=0)['data_cotacao'], date(2026, 12, 4))
+
     def test_fonte_fora_do_ar_para_na_hora(self):
         chamados = []
 
@@ -219,6 +227,26 @@ class TestRioPeloPC(unittest.TestCase):
         links = c.links_rj_periodo(rede, date(2026, 12, 2), date(2027, 1, 2), log=avisos.append)
         self.assertEqual(list(links), [date(2026, 12, 30)])
         self.assertTrue(any('2027' in a for a in avisos))
+
+    def test_pagina_cotacao_fora_do_ar_usa_o_endereco_fixo(self):
+        # ponto da revisão de 07/12: a página "Cotação" com erro não pode parar o Rio enquanto o índice fixo responde
+        indice_2026 = '<a href="/ceasa/node/700"><strong>Dezembro</strong></a>'
+        dezembro = '<a href="/sites/ceasa/files/BOLETIM 04 12 2026.pdf">04/12</a>'
+        paginas = {c.RJ_INDICE_ANO[2026]: indice_2026, 'https://www.rj.gov.br/ceasa/node/700': dezembro}
+
+        def get(self, url):
+            if url == c.URL_RJ_COTACAO:
+                raise c.ErroRede('404')
+            return paginas[url].encode()
+        rede = type('RedeFalsa', (), {'get': get})()
+        avisos = []
+        links = c.links_rj_periodo(rede, date(2026, 12, 1), date(2026, 12, 7), log=avisos.append)
+        self.assertEqual(list(links), [date(2026, 12, 4)])
+        self.assertTrue(any('não abriu' in a for a in avisos))
+
+    def test_link_do_ano_com_negrito_dentro_tambem_e_achado(self):
+        self.assertEqual(c.links_rj_anos('<a href="/ceasa/node/900"><strong>2027</strong></a>'),
+                         {2027: 'https://www.rj.gov.br/ceasa/node/900'})
 
     def test_periodo_sem_nenhum_boletim_reprova(self):
         paginas = {c.URL_RJ_COTACAO: '<a href="https://www.rj.gov.br/ceasa/node/600">2026</a>',

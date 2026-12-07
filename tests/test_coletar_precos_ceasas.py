@@ -18,51 +18,12 @@ HOJE = date(2026, 11, 9)
 
 
 def ler(nome: str) -> str:
-    return (FIX / nome).read_text(encoding='utf-8')
+    # do mesmo jeito que o robô decodifica a resposta (as páginas do Scriptcase não são todas UTF-8)
+    return (FIX / nome).read_bytes().decode('utf-8', 'replace')
 
 
 def pdf(nome: str) -> str:
     return c.texto_pdf((FIX / nome).read_bytes())
-
-
-def por_praca(cots):
-    return {x['ceasa']: x for x in cots}
-
-
-class TestCeasaminas(unittest.TestCase):
-    def test_estados_le_bh_sp_es_com_a_data_de_cada_coluna(self):
-        p = por_praca(c.ler_ceasaminas_estados(ler('ceasaminas_estados_2026-11-09.html')))
-        self.assertEqual(p['Belo Horizonte (CEASAMINAS)']['preco_kg'], 3.75)
-        self.assertEqual(p['Belo Horizonte (CEASAMINAS)']['data_cotacao'], date(2026, 11, 9))
-        self.assertEqual(p['São Paulo (CEAGESP)']['preco_kg'], 3.75)
-        self.assertEqual(p['São Paulo (CEAGESP)']['data_cotacao'], date(2026, 11, 4))
-        self.assertEqual(p['Vitória (CEASA ES)']['preco_kg'], 4.67)
-        self.assertEqual(p['Vitória (CEASA ES)']['data_cotacao'], date(2026, 11, 6))
-
-    def test_estados_rio_com_data_1900_vem_marcado_e_nao_entra_na_escolha(self):
-        cots = c.ler_ceasaminas_estados(ler('ceasaminas_estados_2026-11-09.html'))
-        rio = [x for x in cots if x['ceasa'].startswith('Rio')]
-        self.assertTrue(all(x['data_cotacao'].year == 1900 for x in rio))
-        self.assertFalse(any(x['ceasa'].startswith('Rio') for x in c.escolher(cots, HOJE)))
-
-    def test_mg_le_reservas_uberlandia_e_juiz_de_fora(self):
-        p = por_praca(c.ler_ceasaminas_mg(ler('ceasaminas_mg_2026-11-09.html')))
-        self.assertEqual(p['Uberlândia (CEASAMINAS)']['preco_kg'], 3.13)
-        self.assertEqual(p['Uberlândia (CEASAMINAS)']['data_cotacao'], date(2026, 11, 5))
-        self.assertEqual(p['Juiz de Fora (CEASAMINAS)']['preco_kg'], 3.33)
-        self.assertEqual(p['Juiz de Fora (CEASAMINAS)']['data_cotacao'], date(2026, 11, 2))
-
-    def test_isca_sem_banana_prata_na_tabela_reprova(self):
-        html = ler('ceasaminas_estados_2026-11-09.html').replace('BANANA-PRATA', 'BANANA-OUTRA')
-        with self.assertRaises(c.ErroFonte):
-            c.ler_ceasaminas_estados(html)
-
-    def test_isca_unidade_que_nao_e_kg_reprova(self):
-        html = ler('ceasaminas_estados_2026-11-09.html')
-        i = html.index('BANANA-PRATA')
-        html = html[:i] + html[i:].replace('>KG<', '>CX<', 1)
-        with self.assertRaises(c.ErroFonte):
-            c.ler_ceasaminas_estados(html)
 
 
 class TestBoletimCeasaminas(unittest.TestCase):
@@ -98,6 +59,102 @@ class TestBoletimCeasaminas(unittest.TestCase):
         with self.assertRaises(c.ErroFonte):
             c.ler_ceasaminas_boletim('<html>Atenção Erro ao acessar o banco de dados</html>')
 
+    def test_dia_sem_boletim_real_tem_data_mas_mercado_vazio_e_reprova(self):
+        # 01/12/2026: a página vem com "Data: 01/12/2026" e "Mercado:" em branco, sem tabela
+        with self.assertRaisesRegex(c.ErroFonte, 'sem boletim'):
+            c.ler_ceasaminas_boletim(ler('ceasaminas_boletim_bh_2026-12-01_sem_boletim.html'))
+
+
+class TestBoletimDiarioOutrosMercados(unittest.TestCase):
+    """07/12/2026: Vitória pelo servidor da própria CEASA-ES e as reservas de MG pelo boletim de cada unidade."""
+
+    def test_vitoria_pela_ceasa_es_com_data_pesquisada(self):
+        x = c.ler_boletim_diario(ler('ceasaes_boletim_vitoria_2026-12-02.html'), 'Vitória (CEASA ES)')
+        self.assertEqual((x['preco_kg'], x['data_cotacao']), (4.5, date(2026, 12, 2)))
+        self.assertEqual(x['fonte'], 'CEASA-ES (boletim diário - Grande Vitória)')
+
+    def test_uberlandia_cota_em_caixa_de_16kg_e_divide_pelo_peso(self):
+        x = c.ler_boletim_diario(ler('ceasaminas_boletim_uberlandia_2026-12-03.html'), 'Uberlândia (CEASAMINAS)')
+        self.assertEqual((x['preco_kg'], x['data_cotacao']), (3.44, date(2026, 12, 3)))   # 55,00 ÷ 16
+
+    def test_isca_pagina_de_outro_mercado_reprova(self):
+        # a página de Vitória não pode virar preço de BH (código de mercado trocado, por exemplo)
+        with self.assertRaisesRegex(c.ErroFonte, 'mercado'):
+            c.ler_boletim_diario(ler('ceasaes_boletim_vitoria_2026-12-02.html'), 'Belo Horizonte (CEASAMINAS)')
+
+    def test_isca_caixa_sem_peso_reprova(self):
+        h = ler('ceasaminas_boletim_uberlandia_2026-12-03.html')
+        i = h.index('BANANA PRATA CLIM EXT')
+        h = h[:i] + h[i:].replace('CX 16 KG', 'CX', 1)
+        with self.assertRaises(c.ErroFonte):
+            c.ler_boletim_diario(h, 'Uberlândia (CEASAMINAS)')
+
+    def test_endereco_da_ceasa_es_e_o_servidor_dela(self):
+        self.assertTrue(c.url_boletim(c.URL_ES_BOLETIM, 211, date(2026, 12, 2)).startswith(
+            'http://200.198.51.71/detec/boletim_completo_es/boletim_completo_es.php?nmgp_parms=mercod%3F%23%3F211'))
+
+
+class TestCeagesp(unittest.TestCase):
+    """07/12/2026: São Paulo pela CEAGESP — prata de origem MG, classe PRIMEIRA (decisão do Edson), preço comum."""
+
+    def test_le_a_prata_mg_primeira_preco_comum_com_a_data(self):
+        x = c.ler_ceagesp(ler('ceagesp_frutas_2026-12-04.html'))
+        self.assertEqual(x['ceasa'], 'São Paulo (CEAGESP)')
+        self.assertEqual((x['preco_kg'], x['data_cotacao']), (5.57, date(2026, 12, 4)))
+        self.assertNotIn(',', x['fonte'])
+
+    def test_dia_sem_cotacao_de_frutas_reprova(self):
+        with self.assertRaisesRegex(c.ErroFonte, 'sem tabela'):
+            c.ler_ceagesp(ler('ceagesp_sem_cotacao_2026-12-03.html'))
+
+    def test_isca_sem_a_prata_mg_reprova_e_nao_pega_a_de_sp(self):
+        with self.assertRaises(c.ErroFonte):
+            c.ler_ceagesp(ler('ceagesp_frutas_2026-12-04.html').replace('BANANA PRATA MG', 'BANANA PRATA XX'))
+
+    def test_isca_unidade_que_nao_e_kg_reprova(self):
+        h = ler('ceagesp_frutas_2026-12-04.html')
+        i = h.index('BANANA PRATA MG')
+        h = h[:i] + h[i:].replace('>KG<', '>CX<', 1)
+        with self.assertRaises(c.ErroFonte):
+            c.ler_ceagesp(h)
+
+
+class TestUltimaCotacao(unittest.TestCase):
+    """A CEASA não publica todo dia (BH e CEAGESP: seg/qua/sex): vale a mais nova dentro da janela de frescor."""
+
+    def obter_de(self, publicados, chamados):
+        def obter(dia):
+            chamados.append(dia)
+            if dia not in publicados:
+                raise c.ErroFonte('sem boletim neste dia')
+            return cot('Belo Horizonte (CEASAMINAS)', publicados[dia], dia)
+        return obter
+
+    def test_segunda_de_madrugada_pega_a_de_sexta_pulando_o_fim_de_semana(self):
+        chamados = []
+        x = c.ultima_cotacao(self.obter_de({date(2026, 12, 4): 5.0}, chamados), date(2026, 12, 7), 'BH', pausa=0)
+        self.assertEqual(x['data_cotacao'], date(2026, 12, 4))
+        self.assertEqual(chamados, [date(2026, 12, 7), date(2026, 12, 4)])   # sábado e domingo nem são pedidos
+
+    def test_nada_na_janela_reprova_com_o_motivo(self):
+        with self.assertRaisesRegex(c.ErroFonte, 'nenhuma cotação'):
+            c.ultima_cotacao(self.obter_de({date(2026, 11, 20): 4.0}, []), date(2026, 12, 7), 'BH', pausa=0)
+
+    def test_data_diferente_da_pedida_nao_vale(self):
+        obter = lambda dia: cot('Belo Horizonte (CEASAMINAS)', 5.0, date(2026, 11, 1))
+        with self.assertRaises(c.ErroFonte):
+            c.ultima_cotacao(obter, date(2026, 12, 7), 'BH', pausa=0)
+
+    def test_fonte_fora_do_ar_para_na_hora(self):
+        chamados = []
+
+        def obter(dia):
+            chamados.append(dia)
+            raise c.ErroRede('sem resposta')
+        with self.assertRaises(c.ErroRede):
+            c.ultima_cotacao(obter, date(2026, 12, 7), 'BH', pausa=0)
+        self.assertEqual(len(chamados), 1)
+
 
 class TestRioPeloPC(unittest.TestCase):
     """09/11/2026: o site do CEASA-RJ recusa a conexão do GitHub. O PC do Edson coleta só o Rio e grava a série em
@@ -131,6 +188,23 @@ class TestRioPeloPC(unittest.TestCase):
     def test_rio_do_pc_velho_cai_na_regra_de_frescor(self):
         x = c.rio_do_pc('\n'.join([self.CAB, 'Rio de Janeiro (CEASA RJ),3.0,2026-10-29,CEASA-RJ (boletim diário - modal)']))
         self.assertEqual(c.escolher([x], HOJE), [])   # 11 dias: PC desligado há tempo → reserva cobre
+
+    def test_ensaio_em_data_passada_nao_usa_cotacao_do_futuro(self):
+        texto = '\n'.join([self.CAB, 'Rio de Janeiro (CEASA RJ),3.0,2026-11-06,CEASA-RJ (boletim diário - modal)',
+                           'Rio de Janeiro (CEASA RJ),3.25,2026-11-09,CEASA-RJ (boletim diário - modal)'])
+        self.assertEqual(c.rio_do_pc(texto, ate=date(2026, 11, 8))['data_cotacao'], date(2026, 11, 6))
+
+    def test_repescagem_relê_os_dias_publicados_que_faltam_e_o_mais_novo(self):
+        # caso real: a CEASA-RJ publicou 18, 25 e 26/11 e o PC (desligado) não pegou
+        serie = [cot('Rio de Janeiro (CEASA RJ)', 3.5, date(2026, 11, d)) for d in (17, 19, 24, 27)]
+        publicados = {date(2026, 11, d) for d in (17, 18, 19, 24, 25, 26, 27)} | {date(2026, 12, 8)}
+        self.assertEqual(c.dias_para_ler_rio(serie, publicados, date(2026, 11, 28)),
+                         [date(2026, 11, 18), date(2026, 11, 25), date(2026, 11, 26), date(2026, 11, 27)])
+
+    def test_repescagem_com_serie_em_dia_so_relê_o_mais_novo(self):
+        serie = [cot('Rio de Janeiro (CEASA RJ)', 3.5, date(2026, 11, d)) for d in (26, 27)]
+        self.assertEqual(c.dias_para_ler_rio(serie, {date(2026, 11, 26), date(2026, 11, 27)}, date(2026, 11, 28)),
+                         [date(2026, 11, 27)])
 
 
 class TestRio(unittest.TestCase):
@@ -261,8 +335,8 @@ class TestCsv(unittest.TestCase):
         fontes = [c.ler_rj(pdf('ceasarj_2026-11-09.pdf'))['fonte'],
                   c.ler_ceasaminas_boletim(ler('ceasaminas_boletim_bh_2026-10-30.html'))['fonte'],
                   c.ler_pr_curitiba(pdf('ceasapr_curitiba_2026-11-09.pdf'))['fonte'],
-                  *[x['fonte'] for x in c.ler_ceasaminas_estados(ler('ceasaminas_estados_2026-11-09.html'))],
-                  *[x['fonte'] for x in c.ler_ceasaminas_mg(ler('ceasaminas_mg_2026-11-09.html'))]]
+                  c.ler_ceagesp(ler('ceagesp_frutas_2026-12-04.html'))['fonte'],
+                  *[f for *_, f in c.MERCADOS_BOLETIM.values()]]
         for f in fontes:
             self.assertNotIn(',', f)
             self.assertNotIn('"', '\n'.join(c.linhas_csv([cot('Rio de Janeiro (CEASA RJ)', 3.0, date(2026, 11, 9)) | {'fonte': f}])))

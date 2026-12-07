@@ -28,7 +28,8 @@ jobs:
         run: pip install requests pypdf==6.14.2
 
       # 09/11/2026: Agrolink aposentado (site refeito em ~24/10 e termos de uso proíbem robôs).
-      # Fontes oficiais: CEASAMINAS (BH, SP, ES + reservas MG), CEASA-RJ (PDF) e CEASA-PR Curitiba (PDF).
+      # 07/12/2026: cada praça pela base da PRÓPRIA CEASA — CEASAMINAS (boletim diário de BH; reservas Uberlândia e
+      # Juiz de Fora), CEAGESP (prata MG primeira), CEASA-RJ (série do PC), CEASA-PR (PDF) e CEASA-ES (boletim diário).
       - name: Testes do coletor (amostras reais + iscas)
         run: python tests/test_coletar_precos_ceasas.py
 

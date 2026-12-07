@@ -1,35 +1,42 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Coleta diária de cotações de Banana Prata por CEASA — FONTES OFICIAIS (substitui o Agrolink em 09/11/2026).
+"""Coleta diária de cotações de Banana Prata por CEASA — CADA PRAÇA PELA BASE DA PRÓPRIA CEASA (07/12/2026).
 
-Por que trocou: o Agrolink refez o site (~24/10/2026) e o coletor antigo parou (400 todo dia); e os termos de
-uso do Agrolink (cl. 3.4) proíbem robôs. O coletor antigo ainda se identificava como navegador Chrome. Este se
-identifica honestamente e faz poucos acessos por dia (2 páginas + 2 listas + 2 PDFs).
+História: 09/11/2026 o Agrolink saiu (site refeito e termos de uso proíbem robôs). Até 07/12/2026 BH, São Paulo e
+Vitória vinham da página-resumo "Preço mais comum nos Estados" da CEASAMINAS — que parou em 30/11 (BH ficou em 4,75
+com o boletim diário de BH em 5,00) e trazia SP e ES de segunda mão, com dias de atraso. Pedido do Edson (07/12):
+cada CEASA pela base dela, com histórico, citando a fonte. Nada de página-resumo nem site de divulgação.
 
-Fontes (todas de órgão público, sem formulário, sem login):
-- CEASAMINAS "Preço mais comum nos Estados" (HTML): Belo Horizonte, São Paulo, Espírito Santo — já em R$/kg,
-  uma data por coluna. A coluna do Rio vem com data 01/01/1900 (sem dado) e cai na regra de frescor.
-- CEASAMINAS "Preço mais comum MG" (HTML): Uberlândia e Juiz de Fora — RESERVAS, só entram se faltar praça.
-- CEASA-RJ boletim diário (PDF, dias úteis): BANANA PRATA Extra, caixa de 20 kg, preço MODAL ÷ 20. O site recusa o
-  GitHub; quem lê é o PC do Edson (--so-rio, pc/coleta-pc.ps1), e aqui entra a cotação mais nova de
-  rio/precos_rio_ceasarj.csv (09/11/2026).
-- CEASAMINAS boletim diário completo (HTML por GET, histórico desde 11/2021): usado no --recompor (BH, prata extra).
-- CEASA-PR Curitiba, coleta diária (PDF, dias úteis): BANANA PRATA, caixa de 20 kg, MAIS COMUM do dia ÷ 20.
-A CEASAMINAS NÃO guarda histórico aberto (as consultas por data são formulários) — por isso o modo de teste
-(--de/--ate) só refaz Rio e Curitiba.
+Fontes (todas de órgão público, sem login; identificação honesta, poucos acessos):
+- Belo Horizonte: CEASAMINAS, boletim diário completo do mercado Grande BH (GET por data, histórico desde
+  11/2021). BANANA PRATA CLIM EXT, preço COMUM, em KG. Publica seg/qua/sex.
+- São Paulo: CEAGESP, cotação de FRUTAS do dia (formulário público, POST por data, guarda histórico). Linha
+  BANANA PRATA MG, classe PRIMEIRA (a mais alta lá; equivale à EXTRA das outras CEASAs), preço COMUM, em KG.
+  Origem MG por decisão do Edson (07/12/2026): é a banana do Norte de Minas vendida em São Paulo. Publica seg/qua/sex.
+- Rio de Janeiro: CEASA-RJ, boletim diário (PDF): BANANA PRATA Extra, caixa de 20 kg, preço MODAL ÷ 20. O site recusa
+  o GitHub; quem lê é o PC do Edson (--so-rio, pc/coleta-pc.ps1) — e desde 07/12 ele REPESCA os dias publicados
+  que faltam na série (PC desligado não perde mais boletim). Aqui entra a cotação mais nova de rio/precos_rio_ceasarj.csv.
+- Curitiba: CEASA-PR, coleta diária (PDF): BANANA PRATA, caixa de 20 kg, MAIS COMUM do dia ÷ 20.
+- Vitória: CEASA-ES, boletim diário completo do mercado Grande Vitória, no servidor da própria CEASA-ES (mesmo
+  sistema da CEASAMINAS). BANANA PRATA CLIM EXT, preço COMUM, em KG. Publica todo dia útil.
+- Reservas (só são lidas se faltar praça): Uberlândia e Juiz de Fora, boletim diário de cada unidade da
+  CEASAMINAS — cotam a prata extra em caixa (16 e 18 kg): preço da caixa ÷ peso da caixa.
+Cada praça entra com a ÚLTIMA cotação publicada dentro de DIAS_FRESCO dias (a CEASA não publica todo dia).
 
 Saída: precos_banana_prata_AAAA-MM-DD.csv (ceasa,preco_kg,data_cotacao,fonte), o MESMO formato e os MESMOS
-nomes de praça que o boletim-semanal-banana já lê.
+nomes de praça que o boletim-semanal-banana já lê. A data é a de Brasília (o GitHub roda em UTC).
 
 Guardrails (falham o job SEM gravar CSV — a issue automática do workflow avisa):
 - menos de N_PRACAS praças com cotação fresca;
 - preço fora da faixa de sanidade;
+- página do mercado errado, unidade inesperada, data diferente da pedida;
 - (preço, data) idênticos aos últimos CONGELAMENTO CSVs = nenhuma fonte andou = fonte parada.
   Preço igual com data andando é mercado estável, não alarme (Curitiba ficou em R$ 4,00 por semanas).
 
 Uso:
-  python scripts/coletar_precos_ceasas.py                      # coleta de hoje e grava o CSV
-  python scripts/coletar_precos_ceasas.py --seco               # coleta de hoje, só imprime
+  python scripts/coletar_precos_ceasas.py                          # coleta de hoje e grava o CSV
+  python scripts/coletar_precos_ceasas.py --seco                   # coleta de hoje, só imprime
+  python scripts/coletar_precos_ceasas.py --seco --data 2026-11-30 # ensaio: as 5 praças como se fosse aquele dia
   python scripts/coletar_precos_ceasas.py --de 2026-10-19 --ate 2026-11-09   # teste: Rio e Curitiba dia a dia
 """
 import argparse
@@ -39,7 +46,8 @@ import re
 import sys
 import time
 import uuid
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
+from html import unescape
 from pathlib import Path
 from calendar import monthrange
 from urllib.parse import quote, unquote, urljoin
@@ -52,6 +60,8 @@ N_PRACAS = 5         # o boletim exige exatamente 5 (guardrails.ts do boletim)
 CONGELAMENTO = 5     # nº de CSVs anteriores idênticos em (preço, data) que caracteriza fonte parada
 PRECO_MIN, PRECO_MAX = 1.0, 15.0
 CAIXA_KG = 20        # Rio e Curitiba cotam a prata em caixa de 20 kg; outro peso = layout mudou → para
+REPESCA_RIO_DIAS = 31  # o PC relê os boletins do Rio publicados nestes dias que ainda faltam na série
+PAUSA = 1.0          # segundos entre um pedido e outro à mesma CEASA (as páginas são geradas na hora)
 
 # Ordem de preferência: as N_PRACAS primeiras com cotação fresca entram. Nomes = os que o boletim usa
 # (ele casa praça pelo nome na variação semanal) — NÃO mudar sem mudar o boletim junto.
@@ -65,8 +75,6 @@ PRIORIDADE = [
     'Juiz de Fora (CEASAMINAS)',   # reserva
 ]
 
-URL_CM_ESTADOS = 'https://minas1.ceasa.mg.gov.br/ceasainternet/cst_precosmaiscomumEstados/cst_precosmaiscomumEstados.php'
-URL_CM_MG = 'https://minas1.ceasa.mg.gov.br/ceasainternet/cst_precosmaiscomumMG/cst_precosmaiscomumMG.php'
 # índice anual do boletim do CEASA-RJ (uma página por ano, com um link por mês). Ano sem índice aqui = o Rio
 # falha com aviso claro e a reserva cobre — atualizar em janeiro.
 RJ_INDICE_ANO = {2026: 'https://www.rj.gov.br/ceasa/node/600'}
@@ -79,6 +87,10 @@ class ErroFonte(Exception):
     """A fonte respondeu, mas não do jeito esperado (layout, unidade, data) — essa praça fica de fora."""
 
 
+class ErroRede(ErroFonte):
+    """A fonte não respondeu (3 tentativas) — não adianta pedir os dias anteriores agora."""
+
+
 class ErroGuardrail(Exception):
     """Dados insuficientes ou suspeitos — o CSV do dia NÃO é gravado."""
 
@@ -88,7 +100,7 @@ def cotacao(ceasa: str, preco: float, dia: date, fonte: str) -> dict:
 
 
 def num_br(s: str) -> float:
-    """'3,75' / '1.234,50' / '3.75' → float."""
+    """'3,75' / '1.234,50' / '3.75' / '17' → float."""
     s = s.strip()
     if ',' in s:
         s = s.replace('.', '').replace(',', '.')
@@ -99,94 +111,103 @@ def data_br(s: str) -> date:
     return datetime.strptime(s, '%d/%m/%Y').date()
 
 
-# ── CEASAMINAS (HTML do Scriptcase) ─────────────────────────────────────────────────────────────────────
-def _linha_prata(html: str) -> str:
-    m = re.search(r'id="id_sc_field_produto_(\d+)">\s*BANANA-PRATA\s*<', html)
-    if not m:
-        raise ErroFonte('CEASAMINAS: linha BANANA-PRATA não encontrada (layout mudou?)')
-    n = m.group(1)
-    un = re.search(rf'id="id_sc_field_unidade_{n}">\s*([^<]*?)\s*<', html)
-    if not un or un.group(1).upper() != 'KG':
-        raise ErroFonte(f'CEASAMINAS: unidade da prata não é KG ({un.group(1) if un else "?"})')
-    return n
+def hoje_brasilia() -> date:
+    """O GitHub roda em UTC: a rodada depois das 21h de Brasília contava o dia seguinte (achado de 05/12/2026)."""
+    return datetime.now(timezone(timedelta(hours=-3))).date()
 
 
-def _valor(html: str, campo: str, n: str):
-    m = re.search(rf'id="id_sc_field_{campo}_{n}">\s*([^<]*?)\s*<', html)
-    if not m or not m.group(1):
-        return None
-    try:
-        v = num_br(m.group(1))
-    except ValueError:
-        return None
-    return v if v > 0 else None
-
-
-def _datas_cabecalho(html: str) -> dict:
-    """{'Grande BH': date(...), 'São Paulo': ...} — o cabeçalho de cada coluna traz 'X - cotação de: dd/mm/aaaa'."""
-    return {rotulo.strip(): data_br(d) for rotulo, d in
-            re.findall(r'>\s*([^<>]+?)\s*-\s*cota\w+o de:\s*(\d{2}/\d{2}/\d{4})', html)}
-
-
-def ler_ceasaminas_estados(html: str) -> list:
-    n = _linha_prata(html)
-    datas = _datas_cabecalho(html)
-    colunas = [('mg', 'Grande BH', 'Belo Horizonte (CEASAMINAS)'),
-               ('sp', 'São Paulo', 'São Paulo (CEAGESP)'),
-               ('rj', 'Rio de Janeiro', 'Rio de Janeiro (CEASA RJ)'),
-               ('es', 'Espírito Santo', 'Vitória (CEASA ES)')]
-    saida = []
-    for campo, rotulo, nome in colunas:
-        v, d = _valor(html, campo, n), datas.get(rotulo)
-        if v is not None and d is not None:
-            saida.append(cotacao(nome, v, d, f'CEASAMINAS ({rotulo})'))
-    if not saida:
-        raise ErroFonte('CEASAMINAS estados: nenhuma coluna com preço e data')
-    return saida
-
-
-def ler_ceasaminas_mg(html: str) -> list:
-    n = _linha_prata(html)
-    datas = _datas_cabecalho(html)
-    colunas = [('precosub', 'Uberlândia', 'Uberlândia (CEASAMINAS)'),
-               ('precosjf', 'Juiz de Fora', 'Juiz de Fora (CEASAMINAS)')]
-    saida = []
-    for campo, rotulo, nome in colunas:
-        v, d = _valor(html, campo, n), datas.get(rotulo)
-        if v is not None and d is not None:
-            saida.append(cotacao(nome, v, d, f'CEASAMINAS ({rotulo})'))
-    return saida
-
-
-# ── boletim diário da CEASAMINAS (histórico por data) ───────────────────────────────────────────────────
-# Achado em 09/11/2026: o "Boletim Diário de Preços Completo" abre por GET simples, sem sessão nem formulário
-# (mercod 214 = Grande BH; data em MÊS/DIA/ANO). Guarda o histórico desde 11/2021. A linha usada é a BANANA PRATA
-# CLIM EXT, preço COMUM — a mesma série do Agrolink (3,25 em outubro) e da página "mais comum" (3,75 em 09/11).
+# ── boletins diários da CEASAMINAS e da CEASA-ES (mesmo sistema; histórico por data, GET simples) ────────
+# Achado em 09/11/2026 (BH) e 07/12/2026 (Vitória, Uberlândia, Juiz de Fora): o "Boletim Diário de Preços Completo"
+# abre por GET, sem sessão nem formulário (data em MÊS/DIA/ANO). Dia sem boletim devolve a página com "Mercado:"
+# vazio. A CEASA-ES escreve "Data Pesquisada:" no lugar de "Data:".
 URL_CM_BOLETIM = 'https://minas1.ceasa.mg.gov.br/detec/boletim_completo/boletim_completo.php'
+URL_ES_BOLETIM = 'http://200.198.51.71/detec/boletim_completo_es/boletim_completo_es.php'
 MERCOD_GRANDE_BH = 214
+# praça: (endereço, código do mercado, "Mercado:" escrito na página, fonte no CSV — SEM vírgula)
+MERCADOS_BOLETIM = {
+    'Belo Horizonte (CEASAMINAS)': (URL_CM_BOLETIM, MERCOD_GRANDE_BH, 'CEASA-MG UNIDADE GRANDE BH',
+                                    'CEASAMINAS (boletim diário - Grande BH)'),
+    'Vitória (CEASA ES)': (URL_ES_BOLETIM, 211, 'CEASA-ES UNID GRANDE VITORIA',
+                           'CEASA-ES (boletim diário - Grande Vitória)'),
+    'Uberlândia (CEASAMINAS)': (URL_CM_BOLETIM, 218, 'CEASA-MG UNIDADE UBERLANDIA',
+                                'CEASAMINAS (boletim diário - Uberlândia)'),
+    'Juiz de Fora (CEASAMINAS)': (URL_CM_BOLETIM, 217, 'CEASA-MG UNIDADE JUIZ DE FORA',
+                                  'CEASAMINAS (boletim diário - Juiz de Fora)'),
+}
+
+
+def url_boletim(base: str, mercod: int, dia: date) -> str:
+    parms = f'mercod?#?{mercod}?@?data?#?{dia.strftime("%m/%d/%Y")}?@?numero?#?1?@?'
+    return f'{base}?nmgp_parms={quote(parms, safe="")}'
 
 
 def url_boletim_ceasaminas(mercod: int, dia: date) -> str:
-    parms = f'mercod?#?{mercod}?@?data?#?{dia.strftime("%m/%d/%Y")}?@?numero?#?1?@?'
-    return f'{URL_CM_BOLETIM}?nmgp_parms={quote(parms, safe="")}'
+    return url_boletim(URL_CM_BOLETIM, mercod, dia)
 
 
-def ler_ceasaminas_boletim(html: str) -> dict:
-    d = re.search(r'Data:\s*(\d{2}/\d{2}/\d{4})', html)
+def ler_boletim_diario(html: str, ceasa: str) -> dict:
+    _, _, mercado, fonte = MERCADOS_BOLETIM[ceasa]
+    d = re.search(r'Data(?:\s+Pesquisada)?:\s*(\d{2}/\d{2}/\d{4})', html)
     if not d:
-        raise ErroFonte('boletim CEASAMINAS: sem data (dia sem boletim ou página de erro)')
+        raise ErroFonte('boletim diário: sem data (página de erro)')
+    merc = re.search(r'Mercado:\s*([^<]*?)\s*<', html)
+    merc = merc.group(1).strip().upper() if merc else ''
+    if not merc:
+        raise ErroFonte('boletim diário: sem boletim neste dia')
+    if merc != mercado:
+        raise ErroFonte(f'boletim diário: página do mercado "{merc}", esperado "{mercado}"')
     m = re.search(r'id="id_sc_field_prdnom_(\d+)">\s*BANANA PRATA CLIM EXT\s*<', html)
     if not m:
-        raise ErroFonte('boletim CEASAMINAS: linha BANANA PRATA CLIM EXT não encontrada')
+        raise ErroFonte('boletim diário: linha BANANA PRATA CLIM EXT não encontrada')
     n = m.group(1)
     campo = lambda nome: re.search(rf'id="id_sc_field_{nome}_{n}">\s*([^<]*?)\s*<', html)
     un, comum = campo('embdesresu'), campo('pboprccomum')
-    if not un or un.group(1).strip().upper() != 'KG':
-        raise ErroFonte(f'boletim CEASAMINAS: prata extra não está em KG ({un.group(1) if un else "?"})')
+    emb = un.group(1).strip().upper() if un else '?'
+    cx = re.fullmatch(r'CX\s*(\d+)\s*KG', emb)
+    kg = 1 if emb == 'KG' else int(cx.group(1)) if cx else None
+    if not kg:
+        raise ErroFonte(f'boletim diário: prata extra em embalagem inesperada ({emb})')
     if not comum or not comum.group(1):
-        raise ErroFonte('boletim CEASAMINAS: prata extra sem preço comum')
-    return cotacao('Belo Horizonte (CEASAMINAS)', num_br(comum.group(1)), data_br(d.group(1)),
-                   'CEASAMINAS (boletim diário - Grande BH)')
+        raise ErroFonte('boletim diário: prata extra sem preço comum')
+    return cotacao(ceasa, num_br(comum.group(1)) / kg, data_br(d.group(1)), fonte)
+
+
+def ler_ceasaminas_boletim(html: str) -> dict:
+    return ler_boletim_diario(html, 'Belo Horizonte (CEASAMINAS)')
+
+
+# ── CEAGESP (São Paulo) ─────────────────────────────────────────────────────────────────────────────────
+# 07/12/2026: a cotação do dia sai de um formulário público (POST cot_grupo + cot_data) e a CEAGESP guarda os dias
+# anteriores. Dia sem cotação de frutas devolve a página sem a tabela. "O dado é público, só citar" (Edson, 07/12).
+URL_CEAGESP = 'https://ceagesp.gov.br/cotacoes/'
+CEAGESP_PRODUTO, CEAGESP_CLASSE = 'BANANA PRATA MG', 'PRIMEIRA'
+CEAGESP_FONTE = 'CEAGESP (prata MG primeira - comum)'
+CEAGESP_COLUNAS = ['Produto', 'Classificação', 'Uni/Peso', 'Menor', 'Comum', 'Maior', 'Quilo']
+
+
+def ler_ceagesp(html: str) -> dict:
+    t = re.sub(r'<script.*?</script>|<style.*?</style>', '', html, flags=re.S | re.I)
+    linhas = []
+    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', t, flags=re.S | re.I):
+        cel = [re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', '', c))).strip()
+               for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, flags=re.S | re.I)]
+        if cel:
+            linhas.append(cel)
+    cab = next((c[0] for c in linhas if c and c[0].startswith('Categoria:')), None)
+    if cab is None:
+        raise ErroFonte('CEAGESP: sem tabela de cotação neste dia')
+    d = re.search(r'Categoria:\s*FRUTAS\s+Data:\s*(\d{2}/\d{2}/\d{4})', cab)
+    if not d:
+        raise ErroFonte(f'CEAGESP: cabeçalho inesperado ({cab[:60]})')
+    if CEAGESP_COLUNAS not in linhas:
+        raise ErroFonte('CEAGESP: as colunas da tabela mudaram')
+    alvo = [c for c in linhas if len(c) == len(CEAGESP_COLUNAS) and c[0] == CEAGESP_PRODUTO and c[1] == CEAGESP_CLASSE]
+    if len(alvo) != 1:
+        raise ErroFonte(f'CEAGESP: linha {CEAGESP_PRODUTO} {CEAGESP_CLASSE} não encontrada ({len(alvo)} achadas)')
+    _, _, uni, _, comum, _, quilo = alvo[0]
+    if uni.upper() != 'KG' or quilo != '1':
+        raise ErroFonte(f'CEAGESP: prata MG fora de KG ({uni} / {quilo})')
+    return cotacao('São Paulo (CEAGESP)', num_br(comum), data_br(d.group(1)), CEAGESP_FONTE)
 
 
 # ── PDFs (Rio e Curitiba) ───────────────────────────────────────────────────────────────────────────────
@@ -267,7 +288,7 @@ def links_rj_meses(html_indice: str) -> dict:
 
 
 # ── escolha das 5 praças e travas ───────────────────────────────────────────────────────────────────────
-def escolher(cots: list, hoje: date) -> list:
+def escolher(cots: list, hoje: date, log=print) -> list:
     mais_nova = {}
     for x in cots:                      # mesma praça por duas fontes: vale a cotação mais nova (empate: a 1ª lida)
         atual = mais_nova.get(x['ceasa'])
@@ -280,10 +301,10 @@ def escolher(cots: list, hoje: date) -> list:
             continue
         idade = (hoje - x['data_cotacao']).days
         if idade < 0 or idade > DIAS_FRESCO:
-            print(f'  descartada {nome}: cotação de {x["data_cotacao"].isoformat()} fora da janela de {DIAS_FRESCO} dias')
+            log(f'  descartada {nome}: cotação de {x["data_cotacao"].isoformat()} fora da janela de {DIAS_FRESCO} dias')
             continue
         if not (PRECO_MIN <= x['preco_kg'] <= PRECO_MAX):
-            print(f'  descartada {nome}: preço fora da faixa (R$ {x["preco_kg"]})')
+            log(f'  descartada {nome}: preço fora da faixa (R$ {x["preco_kg"]})')
             continue
         escolhidas.append(x)
         if len(escolhidas) == N_PRACAS:
@@ -315,7 +336,7 @@ def linhas_csv(escolhidas: list) -> list:
 
 # ── rede ────────────────────────────────────────────────────────────────────────────────────────────────
 class Rede:
-    """GET com identificação honesta, 3 tentativas com espera crescente e cache por execução."""
+    """GET/POST com identificação honesta, 3 tentativas com espera crescente e cache por execução."""
 
     def __init__(self):
         import requests
@@ -323,21 +344,63 @@ class Rede:
         self.sessao.headers['User-Agent'] = UA
         self.cache = {}
 
-    def get(self, url: str) -> bytes:
-        if url in self.cache:
-            return self.cache[url]
+    def _pedir(self, chave, fazer) -> bytes:
+        if chave in self.cache:
+            return self.cache[chave]
         erro = None
         for tentativa in range(3):
             try:
-                r = self.sessao.get(url, timeout=60)
+                r = fazer()
                 r.raise_for_status()
-                self.cache[url] = r.content
+                self.cache[chave] = r.content
                 return r.content
             except Exception as e:  # rede instável: tenta de novo (5 s, 15 s)
                 erro = e
                 if tentativa < 2:
                     time.sleep(5 + 10 * tentativa)
-        raise ErroFonte(f'sem resposta de {url}: {erro}')
+        raise ErroRede(f'sem resposta de {chave[0]}: {erro}')
+
+    def get(self, url: str) -> bytes:
+        return self._pedir((url,), lambda: self.sessao.get(url, timeout=60))
+
+    def post(self, url: str, dados: dict) -> bytes:
+        return self._pedir((url, tuple(sorted(dados.items()))), lambda: self.sessao.post(url, data=dados, timeout=60))
+
+
+def ultima_cotacao(obter, hoje: date, nome: str, pausa: float = PAUSA) -> dict:
+    """A cotação mais nova publicada de hoje para trás, dentro de DIAS_FRESCO dias (só dias úteis): BH e CEAGESP
+    publicam seg/qua/sex, feriado não tem boletim. Fonte fora do ar (ErroRede) para na hora — não insiste dia a dia."""
+    motivos = []
+    for k in range(DIAS_FRESCO + 1):
+        dia = hoje - timedelta(days=k)
+        if dia.weekday() >= 5:
+            continue
+        try:
+            x = obter(dia)
+            if x['data_cotacao'] != dia:
+                raise ErroFonte(f'pedido {dia.strftime("%d/%m")}, veio {x["data_cotacao"].strftime("%d/%m")}')
+            return x
+        except ErroRede:
+            raise
+        except ErroFonte as e:
+            motivos.append(f'{dia.strftime("%d/%m")}: {e}')
+            time.sleep(pausa)
+    raise ErroFonte(f'{nome}: nenhuma cotação de {(hoje - timedelta(days=DIAS_FRESCO)).strftime("%d/%m")} a '
+                    f'{hoje.strftime("%d/%m")} ({"; ".join(motivos[-3:])})')
+
+
+def ultima_do_boletim(rede: Rede, ceasa: str, hoje: date) -> dict:
+    base, mercod, _, _ = MERCADOS_BOLETIM[ceasa]
+    return ultima_cotacao(
+        lambda dia: ler_boletim_diario(rede.get(url_boletim(base, mercod, dia)).decode('utf-8', 'replace'), ceasa),
+        hoje, ceasa)
+
+
+def ultima_ceagesp(rede: Rede, hoje: date) -> dict:
+    return ultima_cotacao(
+        lambda dia: ler_ceagesp(rede.post(URL_CEAGESP, {'cot_grupo': 'FRUTAS', 'cot_data': dia.strftime('%d/%m/%Y')})
+                                .decode('utf-8', 'replace')),
+        hoje, 'São Paulo (CEAGESP)')
 
 
 def _pdf_do_dia(rede: Rede, links: dict, alvo: date, ler) -> dict:
@@ -352,16 +415,21 @@ def _pdf_do_dia(rede: Rede, links: dict, alvo: date, ler) -> dict:
     return x
 
 
+def links_rj_periodo(rede: Rede, de: date, ate: date) -> dict:
+    """{dia: url do PDF} dos boletins do CEASA-RJ publicados entre `de` e `ate` (pode atravessar meses e anos)."""
+    links, mes = {}, date(de.year, de.month, 1)
+    while mes <= ate:
+        if mes.year not in RJ_INDICE_ANO:
+            raise ErroFonte(f'CEASA-RJ: índice do ano {mes.year} não configurado (RJ_INDICE_ANO) — atualizar o endereço')
+        meses = links_rj_meses(rede.get(RJ_INDICE_ANO[mes.year]).decode('utf-8', 'replace'))
+        if mes.month in meses:
+            links.update(links_rj(rede.get(meses[mes.month]).decode('utf-8', 'replace')))
+        mes = date(mes.year + mes.month // 12, mes.month % 12 + 1, 1)
+    return {d: u for d, u in links.items() if de <= d <= ate}
+
+
 def coletar_rj(rede: Rede, alvo: date) -> dict:
-    links = {}
-    for ano, mes in {(alvo.year, alvo.month), ((alvo - timedelta(days=DIAS_FRESCO)).year,
-                                               (alvo - timedelta(days=DIAS_FRESCO)).month)}:
-        if ano not in RJ_INDICE_ANO:
-            raise ErroFonte(f'CEASA-RJ: índice do ano {ano} não configurado (RJ_INDICE_ANO) — atualizar o endereço')
-        meses = links_rj_meses(rede.get(RJ_INDICE_ANO[ano]).decode('utf-8', 'replace'))
-        if mes in meses:
-            links.update(links_rj(rede.get(meses[mes]).decode('utf-8', 'replace')))
-    return _pdf_do_dia(rede, links, alvo, ler_rj)
+    return _pdf_do_dia(rede, links_rj_periodo(rede, alvo - timedelta(days=DIAS_FRESCO), alvo), alvo, ler_rj)
 
 
 def coletar_pr(rede: Rede, alvo: date) -> dict:
@@ -373,8 +441,9 @@ def coletar_pr(rede: Rede, alvo: date) -> dict:
 
 # ── Rio pelo PC do Edson ────────────────────────────────────────────────────────────────────────────────
 # 09/11/2026: o site do CEASA-RJ recusa a conexão vinda do GitHub (fora do Brasil) e funciona do PC dele. Uma tarefa
-# do Agendador do Windows (pc/coleta-pc.ps1) roda `--so-rio` uma vez por dia e manda esta série ao GitHub; o robô
-# do GitHub usa a cotação mais nova dela. PC desligado por mais de DIAS_FRESCO dias = Rio fora, reserva cobre.
+# do Agendador do Windows (pc/coleta-pc.ps1) roda `--so-rio` e manda esta série ao GitHub; o robô do GitHub usa a
+# cotação mais nova dela. 07/12/2026: o PC perdia o boletim dos dias em que estava desligado (18, 25 e 26/11) —
+# agora relê todo dia publicado nos últimos REPESCA_RIO_DIAS dias que falta na série.
 ARQ_RIO_PC = RAIZ / 'rio' / 'precos_rio_ceasarj.csv'
 
 
@@ -391,15 +460,26 @@ def atualizar_serie_rio(serie: list, nova: dict) -> list:
     return [por_dia[d] for d in sorted(por_dia)]
 
 
-def rio_do_pc(texto: str):
-    serie = ler_serie_rio(texto)
+def rio_do_pc(texto: str, ate: date = None):
+    serie = [x for x in ler_serie_rio(texto) if ate is None or x['data_cotacao'] <= ate]
     return max(serie, key=lambda x: x['data_cotacao']) if serie else None
+
+
+def dias_para_ler_rio(serie: list, publicados, hoje: date) -> list:
+    """Dias publicados (até hoje) que faltam na série, mais o publicado mais novo — que é sempre relido (PDF corrigido)."""
+    tem = {x['data_cotacao'] for x in serie}
+    ate_hoje = sorted(d for d in publicados if d <= hoje)
+    faltam = [d for d in ate_hoje if d not in tem]
+    if ate_hoje and ate_hoje[-1] not in faltam:
+        faltam.append(ate_hoje[-1])
+    return faltam
 
 
 def recompor_mes(rede: Rede, mes: str, log=print) -> list:
     """Mês inteiro só com fontes OFICIAIS que guardam histórico (09/11/2026, para o vídeo da porteira de outubro):
     BH pelo boletim diário da CEASAMINAS (dia útil a dia útil), Rio e Curitiba pelos PDFs de cada dia, uma vez cada.
-    São Paulo e Vitória ficam de fora — a página "mais comum" da CEASAMINAS só mostra o preço do dia."""
+    São Paulo e Vitória ficaram de fora em 09/11 (a página-resumo da CEASAMINAS só mostrava o preço do dia); desde
+    07/12 as duas têm base própria com histórico — para ensaio delas, usar --seco --data."""
     ano, m = map(int, mes.split('-'))
     cots = []
     for dia in (date(ano, m, d) for d in range(1, monthrange(ano, m)[1] + 1)):
@@ -413,15 +493,10 @@ def recompor_mes(rede: Rede, mes: str, log=print) -> list:
             log(f'  BH {dia.isoformat()}: R$ {x["preco_kg"]:.2f}')
         except ErroFonte as e:
             log(f'  BH {dia.isoformat()}: sem cotação ({e})')
-        time.sleep(1)   # boletim é gerado na hora pelo banco deles — sem pressa
+        time.sleep(PAUSA)   # boletim é gerado na hora pelo banco deles — sem pressa
 
     def links_rj_mes() -> dict:
-        if ano not in RJ_INDICE_ANO:
-            raise ErroFonte(f'índice do ano {ano} não configurado')
-        meses = links_rj_meses(rede.get(RJ_INDICE_ANO[ano]).decode('utf-8', 'replace'))
-        if m not in meses:
-            raise ErroFonte(f'mês {m:02d}/{ano} não está no índice')
-        return links_rj(rede.get(meses[m]).decode('utf-8', 'replace'))
+        return links_rj_periodo(rede, date(ano, m, 1), date(ano, m, monthrange(ano, m)[1]))
 
     def links_pr_mes() -> dict:
         return links_pr(rede.get(URL_PR_ANO.format(ano=ano)).decode('utf-8', 'replace'))
@@ -446,27 +521,36 @@ def recompor_mes(rede: Rede, mes: str, log=print) -> list:
 
 def coletar_tudo(rede: Rede, hoje: date) -> list:
     cots = []
+
     def rio_pelo_pc() -> list:
         if not ARQ_RIO_PC.exists():
             raise ErroFonte(f'{ARQ_RIO_PC.relative_to(RAIZ)} ainda não existe (tarefa do PC nunca rodou)')
-        x = rio_do_pc(ARQ_RIO_PC.read_text(encoding='utf-8'))
+        x = rio_do_pc(ARQ_RIO_PC.read_text(encoding='utf-8'), ate=hoje)
         if x is None:
             raise ErroFonte('série do Rio pelo PC vazia')
         return [x]
 
-    # ordem importa no empate de data: o Rio do PDF lido aqui, depois o Rio que o PC mandou, depois o da CEASAMINAS
-    for nome, fazer in [('CEASA-RJ', lambda: [coletar_rj(rede, hoje)]),
-                        ('CEASA-RJ pelo PC', rio_pelo_pc),
-                        ('CEASA-PR', lambda: [coletar_pr(rede, hoje)]),
-                        ('CEASAMINAS estados', lambda: ler_ceasaminas_estados(rede.get(URL_CM_ESTADOS).decode('utf-8', 'replace'))),
-                        ('CEASAMINAS MG', lambda: ler_ceasaminas_mg(rede.get(URL_CM_MG).decode('utf-8', 'replace')))]:
-        try:
-            lidas = fazer()
-            cots.extend(lidas)
-            for x in lidas:
-                print(f'  {nome}: {x["ceasa"]} R$ {x["preco_kg"]:.2f} ({x["data_cotacao"].isoformat()})')
-        except ErroFonte as e:
-            print(f'  FONTE FALHOU — {nome}: {e}')
+    def rodar(fontes):
+        for nome, fazer in fontes:
+            try:
+                lidas = fazer()
+                cots.extend(lidas)
+                for x in lidas:
+                    print(f'  {nome}: {x["ceasa"]} R$ {x["preco_kg"]:.2f} ({x["data_cotacao"].isoformat()})')
+            except ErroFonte as e:
+                print(f'  FONTE FALHOU — {nome}: {e}')
+
+    # ordem importa no empate de data: o Rio do PDF lido aqui (só funciona fora do GitHub), depois o que o PC mandou
+    rodar([('CEASA-RJ', lambda: [coletar_rj(rede, hoje)]),
+           ('CEASA-RJ pelo PC', rio_pelo_pc),
+           ('CEASA-PR', lambda: [coletar_pr(rede, hoje)]),
+           ('CEASAMINAS boletim diário', lambda: [ultima_do_boletim(rede, 'Belo Horizonte (CEASAMINAS)', hoje)]),
+           ('CEAGESP', lambda: [ultima_ceagesp(rede, hoje)]),
+           ('CEASA-ES boletim diário', lambda: [ultima_do_boletim(rede, 'Vitória (CEASA ES)', hoje)])])
+    if len(escolher(cots, hoje, log=lambda s: None)) < N_PRACAS:
+        print('  faltou praça — lendo as reservas')
+        rodar([(f'CEASAMINAS boletim diário ({p.split(" (")[0]})', lambda p=p: [ultima_do_boletim(rede, p, hoje)])
+               for p in ('Uberlândia (CEASAMINAS)', 'Juiz de Fora (CEASAMINAS)')])
     return cots
 
 
@@ -475,31 +559,60 @@ def ler_csv(caminho: Path) -> list:
         return list(csv.DictReader(f))
 
 
+def so_rio(rede: Rede, arq: Path, hoje: date, execucao: str) -> None:
+    """Tarefa do PC: atualiza a série do Rio com o boletim mais novo E os dias publicados que ainda faltam."""
+    serie = ler_serie_rio(arq.read_text(encoding='utf-8')) if arq.exists() else []
+    try:
+        publicados = links_rj_periodo(rede, hoje - timedelta(days=REPESCA_RIO_DIAS), hoje)
+    except ErroFonte as e:
+        print(f'[{execucao}] fim: FALHOU')
+        sys.exit(f'RIO: {e}')
+    dias = dias_para_ler_rio(serie, publicados, hoje)
+    if not dias:
+        print(f'[{execucao}] fim: FALHOU')
+        sys.exit(f'RIO: nenhum boletim publicado nos últimos {REPESCA_RIO_DIAS} dias')
+    lidos, falhas = [], []
+    for dia in dias:
+        try:
+            x = ler_rj(texto_pdf(rede.get(publicados[dia])))
+            if x['data_cotacao'] != dia:
+                raise ErroFonte(f'o PDF de {dia.isoformat()} traz {x["data_cotacao"].isoformat()} por dentro')
+            if not (PRECO_MIN <= x['preco_kg'] <= PRECO_MAX):
+                raise ErroFonte(f'preço fora da faixa (R$ {x["preco_kg"]})')
+            serie = atualizar_serie_rio(serie, x)
+            lidos.append(x)
+        except ErroFonte as e:
+            falhas.append(f'{dia.isoformat()}: {e}')
+    for f in falhas:
+        print(f'[{execucao}] não lido {f}')
+    if not lidos or lidos[-1]['data_cotacao'] != dias[-1]:
+        print(f'[{execucao}] fim: FALHOU')
+        sys.exit(f'RIO: o boletim mais novo ({dias[-1].isoformat()}) não foi lido')
+    arq.parent.mkdir(parents=True, exist_ok=True)
+    arq.write_text('\n'.join(linhas_csv(serie)) + '\n', encoding='utf-8')
+    repescados = [x['data_cotacao'].isoformat() for x in lidos[:-1]]
+    x = lidos[-1]
+    print(f'[{execucao}] fim: OK — Rio R$ {x["preco_kg"]:.2f} ({x["data_cotacao"].isoformat()}), série com {len(serie)} dias'
+          + (f'; repescados {", ".join(repescados)}' if repescados else ''))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument('--seco', action='store_true', help='coleta de hoje sem gravar o CSV')
+    ap.add_argument('--data', type=date.fromisoformat, help='só com --seco: coleta como se fosse este dia (ensaio)')
     ap.add_argument('--de', type=date.fromisoformat, help='modo teste: primeiro dia (Rio e Curitiba)')
     ap.add_argument('--ate', type=date.fromisoformat, help='modo teste: último dia')
     ap.add_argument('--recompor', help='AAAA-MM: mês inteiro só com fontes oficiais; CSV na saída padrão, registro no stderr')
-    ap.add_argument('--so-rio', metavar='ARQUIVO', help='tarefa do PC: lê o boletim do CEASA-RJ e atualiza a série do Rio')
+    ap.add_argument('--so-rio', metavar='ARQUIVO', help='tarefa do PC: lê os boletins do CEASA-RJ e atualiza a série do Rio')
     args = ap.parse_args()
+    if args.data and not args.seco:
+        ap.error('--data só com --seco (ensaio não grava CSV)')
     execucao = uuid.uuid4().hex[:8]
     rede = Rede()
 
     if args.so_rio:
         print(f'[{execucao}] RIO PELO PC — início {datetime.now().isoformat(timespec="seconds")}')
-        arq = Path(args.so_rio)
-        try:
-            x = coletar_rj(rede, date.today())
-            if not (PRECO_MIN <= x['preco_kg'] <= PRECO_MAX):
-                raise ErroFonte(f'preço fora da faixa (R$ {x["preco_kg"]})')
-        except ErroFonte as e:
-            print(f'[{execucao}] fim: FALHOU')
-            sys.exit(f'RIO: {e}')
-        serie = atualizar_serie_rio(ler_serie_rio(arq.read_text(encoding='utf-8')) if arq.exists() else [], x)
-        arq.parent.mkdir(parents=True, exist_ok=True)
-        arq.write_text('\n'.join(linhas_csv(serie)) + '\n', encoding='utf-8')
-        print(f'[{execucao}] fim: OK — Rio R$ {x["preco_kg"]:.2f} ({x["data_cotacao"].isoformat()}), série com {len(serie)} dias')
+        so_rio(rede, Path(args.so_rio), hoje_brasilia(), execucao)
         return
 
     if args.recompor:
@@ -514,7 +627,7 @@ def main() -> None:
 
     if args.de:
         ate = args.ate or args.de
-        print(f'[{execucao}] MODO TESTE {args.de} a {ate} — só Rio e Curitiba (a CEASAMINAS não guarda histórico); nada é gravado')
+        print(f'[{execucao}] MODO TESTE {args.de} a {ate} — só Rio e Curitiba (as 5 praças: --seco --data); nada é gravado')
         dia = args.de
         while dia <= ate:
             linha = [dia.strftime('%a %d/%m')]
@@ -529,7 +642,9 @@ def main() -> None:
         print(f'[{execucao}] fim do teste')
         return
 
-    hoje = date.today()
+    hoje = args.data or hoje_brasilia()
+    if args.data:
+        print(f'[{execucao}] ENSAIO como se fosse {hoje.isoformat()} — nada é gravado')
     escolhidas = escolher(coletar_tudo(rede, hoje), hoje)
     for x in escolhidas:
         print(f'  ESCOLHIDA {x["ceasa"]}: R$ {x["preco_kg"]:.2f} ({x["data_cotacao"].isoformat()}) — {x["fonte"]}')
@@ -538,7 +653,7 @@ def main() -> None:
             raise ErroGuardrail(f'só {len(escolhidas)} praças frescas (precisa de {N_PRACAS}) — uma fonte pode ter '
                                 'mudado o layout ou parado de publicar.')
         anteriores = [ler_csv(a) for a in sorted(RAIZ.glob('precos_banana_prata_????-??-??.csv'))
-                      if a.stem != f'precos_banana_prata_{hoje.isoformat()}']
+                      if a.stem < f'precos_banana_prata_{hoje.isoformat()}']
         checar_congelamento(escolhidas, anteriores)
     except ErroGuardrail as e:
         print(f'[{execucao}] fim: FALHOU')

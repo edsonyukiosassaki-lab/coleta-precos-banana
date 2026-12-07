@@ -75,8 +75,10 @@ PRIORIDADE = [
     'Juiz de Fora (CEASAMINAS)',   # reserva
 ]
 
-# índice anual do boletim do CEASA-RJ (uma página por ano, com um link por mês). Ano sem índice aqui = o Rio
-# falha com aviso claro e a reserva cobre — atualizar em janeiro.
+# Índice anual do boletim do CEASA-RJ (uma página por ano, com um link por mês). Desde 07/12/2026 o robô acha o
+# índice de cada ano na página "Cotação" da CEASA-RJ (links "2026", "2025"…) — antes era só este endereço fixo e
+# o Rio pararia em 01/01/2027. O fixo fica de reserva, se a página "Cotação" mudar.
+URL_RJ_COTACAO = 'https://www.rj.gov.br/ceasa/Cota%C3%A7%C3%A3o'
 RJ_INDICE_ANO = {2026: 'https://www.rj.gov.br/ceasa/node/600'}
 URL_PR_ANO = 'https://www.ceasa.pr.gov.br/Pagina/Cotacao-Diaria-de-Precos-{ano}'
 MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro',
@@ -278,6 +280,12 @@ def links_pr(html: str) -> dict:
     return links
 
 
+def links_rj_anos(html_cotacao: str) -> dict:
+    """{ano: url do índice anual} a partir da página "Cotação" do CEASA-RJ (links cujo texto é só o ano)."""
+    return {int(ano): urljoin('https://www.rj.gov.br/', href)
+            for href, ano in re.findall(r'<a[^>]*href="([^"]*node/\d+)"[^>]*>\s*(20\d\d)\s*</a>', html_cotacao)}
+
+
 def links_rj_meses(html_indice: str) -> dict:
     """{número do mês: url da página do mês} a partir do índice anual do CEASA-RJ."""
     saida = {}
@@ -415,17 +423,27 @@ def _pdf_do_dia(rede: Rede, links: dict, alvo: date, ler) -> dict:
     return x
 
 
-def links_rj_periodo(rede: Rede, de: date, ate: date) -> dict:
-    """{dia: url do PDF} dos boletins do CEASA-RJ publicados entre `de` e `ate` (pode atravessar meses e anos)."""
+def links_rj_periodo(rede: Rede, de: date, ate: date, log=print) -> dict:
+    """{dia: url do PDF} dos boletins do CEASA-RJ publicados entre `de` e `ate` (pode atravessar meses e anos).
+    Ano cujo índice a CEASA-RJ ainda não publicou (começo de janeiro) fica de fora com aviso; nenhum boletim no
+    período inteiro é erro."""
+    anos = links_rj_anos(rede.get(URL_RJ_COTACAO).decode('utf-8', 'replace'))
+    if not anos:
+        log('  CEASA-RJ: a página "Cotação" veio sem a lista de anos (mudou?) — usando o endereço fixo')
+    indices = {**RJ_INDICE_ANO, **anos}
     links, mes = {}, date(de.year, de.month, 1)
     while mes <= ate:
-        if mes.year not in RJ_INDICE_ANO:
-            raise ErroFonte(f'CEASA-RJ: índice do ano {mes.year} não configurado (RJ_INDICE_ANO) — atualizar o endereço')
-        meses = links_rj_meses(rede.get(RJ_INDICE_ANO[mes.year]).decode('utf-8', 'replace'))
-        if mes.month in meses:
-            links.update(links_rj(rede.get(meses[mes.month]).decode('utf-8', 'replace')))
+        if mes.year not in indices:
+            log(f'  CEASA-RJ: índice do ano {mes.year} ainda não está na página "Cotação" — {mes.month:02d}/{mes.year} fica de fora')
+        else:
+            meses = links_rj_meses(rede.get(indices[mes.year]).decode('utf-8', 'replace'))
+            if mes.month in meses:
+                links.update(links_rj(rede.get(meses[mes.month]).decode('utf-8', 'replace')))
         mes = date(mes.year + mes.month // 12, mes.month % 12 + 1, 1)
-    return {d: u for d, u in links.items() if de <= d <= ate}
+    links = {d: u for d, u in links.items() if de <= d <= ate}
+    if not links:
+        raise ErroFonte(f'CEASA-RJ: nenhum boletim publicado de {de.isoformat()} a {ate.isoformat()}')
+    return links
 
 
 def coletar_rj(rede: Rede, alvo: date) -> dict:

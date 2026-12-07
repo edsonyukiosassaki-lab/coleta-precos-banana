@@ -201,6 +201,32 @@ class TestRioPeloPC(unittest.TestCase):
         self.assertEqual(c.dias_para_ler_rio(serie, publicados, date(2026, 11, 28)),
                          [date(2026, 11, 18), date(2026, 11, 25), date(2026, 11, 26), date(2026, 11, 27)])
 
+    def test_acha_o_indice_de_cada_ano_na_pagina_cotacao(self):
+        anos = c.links_rj_anos(ler('ceasarj_cotacao_anos_2026-12-07.html'))
+        self.assertEqual(anos[2026], 'https://www.rj.gov.br/ceasa/node/600')
+        self.assertEqual(anos[2024], 'https://www.rj.gov.br/ceasa/node/388')   # link relativo vira endereço completo
+        self.assertEqual(sorted(anos), [2022, 2023, 2024, 2025, 2026])
+
+    def test_virada_do_ano_sem_indice_novo_ainda_le_dezembro(self):
+        # 02/01/2027: a CEASA-RJ ainda não publicou o índice de 2027 — a repescagem de dezembro não pode parar
+        pagina_cot = '<a href="https://www.rj.gov.br/ceasa/node/600">2026</a>'
+        indice_2026 = '<a href="/ceasa/node/700"><strong>Dezembro</strong></a>'
+        dezembro = '<a href="/sites/ceasa/files/BOLETIM 30 12 2026.pdf">30/12</a>'
+        paginas = {c.URL_RJ_COTACAO: pagina_cot, 'https://www.rj.gov.br/ceasa/node/600': indice_2026,
+                   'https://www.rj.gov.br/ceasa/node/700': dezembro}
+        rede = type('RedeFalsa', (), {'get': lambda self, url: paginas[url].encode()})()
+        avisos = []
+        links = c.links_rj_periodo(rede, date(2026, 12, 2), date(2027, 1, 2), log=avisos.append)
+        self.assertEqual(list(links), [date(2026, 12, 30)])
+        self.assertTrue(any('2027' in a for a in avisos))
+
+    def test_periodo_sem_nenhum_boletim_reprova(self):
+        paginas = {c.URL_RJ_COTACAO: '<a href="https://www.rj.gov.br/ceasa/node/600">2026</a>',
+                   'https://www.rj.gov.br/ceasa/node/600': ''}
+        rede = type('RedeFalsa', (), {'get': lambda self, url: paginas[url].encode()})()
+        with self.assertRaises(c.ErroFonte):
+            c.links_rj_periodo(rede, date(2026, 12, 2), date(2026, 12, 7), log=lambda s: None)
+
     def test_repescagem_com_serie_em_dia_so_relê_o_mais_novo(self):
         serie = [cot('Rio de Janeiro (CEASA RJ)', 3.5, date(2026, 11, d)) for d in (26, 27)]
         self.assertEqual(c.dias_para_ler_rio(serie, {date(2026, 11, 26), date(2026, 11, 27)}, date(2026, 11, 28)),

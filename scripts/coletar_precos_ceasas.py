@@ -283,8 +283,8 @@ def links_pr(html: str) -> dict:
 def links_rj_anos(html_cotacao: str) -> dict:
     """{ano: url do índice anual} a partir da página "Cotação" do CEASA-RJ (links cujo texto é só o ano)."""
     return {int(ano): urljoin('https://www.rj.gov.br/', href)
-            for href, ano in re.findall(r'<a[^>]*href="([^"]*node/\d+)"[^>]*>(?:\s|<[^>]+>)*(20\d\d)(?:\s|<[^>]+>)*</a>',
-                                        html_cotacao)}
+            for href, ano in re.findall(r'<a[^>]*href="([^"]*node/\d+)"[^>]*>(?:\s|<(?!/?a\b)[^>]+>)*(20\d\d)'
+                                        r'(?:\s|<(?!/?a\b)[^>]+>)*</a>', html_cotacao)}
 
 
 def links_rj_meses(html_indice: str) -> dict:

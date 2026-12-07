@@ -248,6 +248,10 @@ class TestRioPeloPC(unittest.TestCase):
         self.assertEqual(c.links_rj_anos('<a href="/ceasa/node/900"><strong>2027</strong></a>'),
                          {2027: 'https://www.rj.gov.br/ceasa/node/900'})
 
+    def test_isca_link_vazio_antes_do_ano_nao_rouba_o_endereco(self):
+        html = '<a href="/ceasa/node/111"><img src="x.png"></a><a href="https://www.rj.gov.br/ceasa/node/600">2026</a>'
+        self.assertEqual(c.links_rj_anos(html), {2026: 'https://www.rj.gov.br/ceasa/node/600'})
+
     def test_periodo_sem_nenhum_boletim_reprova(self):
         paginas = {c.URL_RJ_COTACAO: '<a href="https://www.rj.gov.br/ceasa/node/600">2026</a>',
                    'https://www.rj.gov.br/ceasa/node/600': ''}

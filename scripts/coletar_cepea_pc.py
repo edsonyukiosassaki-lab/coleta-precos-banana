@@ -11,7 +11,7 @@ navegador com user-agent falso, aviso de automação escondido. Este:
 Roda pelo PC (pc/coleta-pc.ps1) e não pelo GitHub, como o Rio.
 
 Saída: acrescenta só (data, produto, região) inéditos em cepea_banana_semanal.csv — o mesmo arquivo de sempre, que o
-upsert do IMA (segunda e quinta) leva ao ERP. Licença dos dados: Hortifruti/CEPEA CC BY-NC 4.0.
+upsert do IMA (sábado, segunda e quinta) leva ao ERP. Licença dos dados: Hortifruti/CEPEA CC BY-NC 4.0.
 Códigos de saída: 0 = ok ou em dia · 2 = BARRADO pela proteção do site · 1 = outro erro.
 """
 import argparse

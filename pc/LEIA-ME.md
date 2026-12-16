@@ -20,7 +20,7 @@ Como o resto usa:
   Desde 07/12/2026 cada rodada do PC também **repesca** os boletins que a CEASA-RJ publicou nos últimos 31 dias e
   ainda faltam na série (antes o PC desligado perdia o boletim daquele dia: faltaram 18, 25 e 26/11). O Rio só
   vem da CEASA-RJ — a coluna RJ da página-resumo da CEASAMINAS não é mais lida.
-- **CEPEA** → `cepea_banana_semanal.csv` (o mesmo de sempre); o upsert do IMA (segunda e quinta) leva ao ERP
+- **CEPEA** → `cepea_banana_semanal.csv` (o mesmo de sempre); o upsert do IMA (sábado, segunda e quinta — o sábado desde 16/12/2026) leva ao ERP
   (`mercado_precos`), e o farol "Preço de mercado (CEPEA)" do painel de confiabilidade volta a ficar em dia.
 
 Os `.ps1` são só ASCII de propósito: o PowerShell 5.1 lê `.ps1` sem BOM como ANSI, e travessão ou acento dentro de

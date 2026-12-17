@@ -6,6 +6,16 @@ data+fonte+produto+praca+unidade): a primeira rodada faz o backfill do
 histórico e as seguintes só acrescentam o que faltar — mesmo desenho do
 clima-migrate. Fonte mestre continua sendo o CSV no repo.
 
+Uso:
+    python supabase_upsert.py          # CEPEA + IMA (rodada do IMA: sábado, segunda e quinta) — como sempre foi
+    python supabase_upsert.py ceasa    # só as CEASAs (rodada diária da collect_prices)
+
+17/12/2026 (tarefa fe7c09c0 do ERP, mig 477): as cotações das 5 CEASAs oficiais (precos_banana_prata_AAAA-MM-DD.csv)
+passam a ir ao ERP como fonte 'ceasa' — o cartão "Preço de mercado" do painel de confiabilidade vigia essa fonte desde
+que a coleta do CEPEA parou (30/10/2026). As CEASAs vão SÓ pela rodada delas (argumento ceasa): uma falha no envio delas
+não derruba a rodada do IMA nem abre issue de "coleta do IMA falhou" (revisão de 17/12, N2). Requer a migração 477 no ar
+(antes dela o banco recusa a fonte 'ceasa').
+
 Requer env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 """
 import csv
@@ -14,17 +24,19 @@ import os
 import sys
 import urllib.request
 
-BASE = os.environ["SUPABASE_URL"].rstrip("/")
-KEY = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+from csv_ceasas import CEASAS_DESDE, ler_ceasas
+
 LOTE = 500  # linhas por request
 
 
 def upsert(linhas):
-    url = f"{BASE}/rest/v1/mercado_precos?on_conflict=data,fonte,produto,praca,unidade"
+    base = os.environ["SUPABASE_URL"].rstrip("/")
+    key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+    url = f"{base}/rest/v1/mercado_precos?on_conflict=data,fonte,produto,praca,unidade"
     for i in range(0, len(linhas), LOTE):
         corpo = json.dumps(linhas[i:i + LOTE]).encode()
         req = urllib.request.Request(url, data=corpo, method="POST", headers={
-            "apikey": KEY, "Authorization": f"Bearer {KEY}",
+            "apikey": key, "Authorization": f"Bearer {key}",
             "Content-Type": "application/json",
             "Prefer": "resolution=merge-duplicates,return=minimal",
         })
@@ -60,6 +72,11 @@ def ler_ima():
 
 
 if __name__ == "__main__":
-    dados = ler_cepea() + ler_ima()
-    upsert(dados)
-    print(f"OK: {len(dados)} linhas upsertadas em mercado_precos")
+    if sys.argv[1:] == ["ceasa"]:
+        ceasas = ler_ceasas()
+        upsert(ceasas)
+        print(f"OK: {len(ceasas)} linhas upsertadas em mercado_precos (CEASAs desde {CEASAS_DESDE})")
+    else:
+        dados = ler_cepea() + ler_ima()
+        upsert(dados)
+        print(f"OK: {len(dados)} linhas upsertadas em mercado_precos (CEPEA + IMA)")

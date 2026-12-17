@@ -49,8 +49,35 @@ jobs:
             git push
           fi
 
+      # 17/12/2026 (tarefa fe7c09c0 do ERP, mig 477): as cotações vão também ao ERP (mercado_precos, fonte 'ceasa') — o
+      # cartão "Preço de mercado" do painel de confiabilidade vigia esta fonte desde que a coleta do CEPEA parou (30/10).
+      # Só as CEASAs (o CEPEA e o IMA vão pela rodada do IMA). Upsert idempotente: rodar de novo não duplica.
+      # O teste e o envio vêm DEPOIS do commit do CSV (revisão de 17/12, N3): se falharem, a coleta do dia já está salva e o
+      # boletim de segunda não é afetado; a issue diz que a falha foi só no envio ao ERP (N2).
+      - name: Testes da leitura das CEASAs que vai ao ERP (CSVs reais)
+        id: teste_erp
+        run: python tests/test_csv_ceasas.py
+
+      - name: Enviar as cotações das CEASAs para o ERP (mercado_precos)
+        id: envio_erp
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python supabase_upsert.py ceasa
+
+      - name: Issue se só o envio ao ERP falhou
+        if: failure() && (steps.teste_erp.outcome == 'failure' || steps.envio_erp.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          EXISTE=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "Envio das CEASAs ao ERP FALHOU" --json number -q 'length')
+          if [ "$EXISTE" != "0" ]; then echo "Issue de falha já aberta — não duplicar."; exit 0; fi
+          gh issue create -R "$GITHUB_REPOSITORY" \
+            --title "Envio das CEASAs ao ERP FALHOU ($(date +%d/%m/%Y)) — a coleta do dia foi salva" \
+            --body "$(printf 'A coleta de preços do dia FUNCIONOU e o CSV foi salvo no repositório (o boletim de segunda não é afetado). Falhou só o envio das cotações ao ERP: o cartão "Preço de mercado" do painel de confiabilidade fica sem cotação nova e passa a amarelo depois de 4 dias.\n\n**O que fazer (nesta ordem):**\n1. Actions → **collect_prices** → Run workflow (rerodar resolve falha de rede).\n2. Se o log citar "check constraint" ou HTTP 400, a migração 477 do ERP não está no ar: acione o Claude com o link desta Issue.\n\nLogs: %s/%s/actions/runs/%s' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
+
       - name: Issue em caso de falha
-        if: failure()
+        if: failure() && steps.teste_erp.outcome != 'failure' && steps.envio_erp.outcome != 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

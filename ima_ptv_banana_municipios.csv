@@ -36890,3 +36890,1017 @@ data,papel,municipio,toneladas,documento,grupo
 2026-12-09,origem,VERDELÂNDIA,37.404,cfo,nanica
 2026-12-09,origem,VERDELÂNDIA,10.0,cfo,prata
 2026-12-09,origem,VÁRZEA DA PALMA,33.2,cfo,nanica
+2026-12-10,destino,ALMENARA,0.5,cfo,prata
+2026-12-10,destino,AMERICANA,21.0,cfo,nanica
+2026-12-10,destino,AMERICANA,13.5,cfo,prata
+2026-12-10,destino,ANDRADAS,2.5,cfo,nanica
+2026-12-10,destino,ANDRADAS,2.5,cfo,prata
+2026-12-10,destino,APARECIDA DE GOIÂNIA,1.05,cfo,outras
+2026-12-10,destino,APARECIDA DE GOIÂNIA,9.36,cfo,prata
+2026-12-10,destino,ARCOS,6.3,cfoc,prata
+2026-12-10,destino,BOTELHOS,3.75,cfo,prata
+2026-12-10,destino,BRASÍLIA,37.08,cfo,prata
+2026-12-10,destino,BRAZÓPOLIS,5.5,cfo,prata
+2026-12-10,destino,CACHOEIRA PAULISTA,0.8,cfo,nanica
+2026-12-10,destino,CACHOEIRA PAULISTA,0.8,cfo,prata
+2026-12-10,destino,CAMPANHA,3.0,cfo,prata
+2026-12-10,destino,CAMPINAS,73.98,cfo,nanica
+2026-12-10,destino,CAMPINAS,1.5,cfo,outras
+2026-12-10,destino,CAMPINAS,46.7,cfo,prata
+2026-12-10,destino,CAMPINAS,20.79,cfoc,nanica
+2026-12-10,destino,CAMPINAS,20.88,ptv,nanica
+2026-12-10,destino,CAMPO GRANDE,20.0,cfo,nanica
+2026-12-10,destino,CAMPO MOURÃO,10.0,cfo,nanica
+2026-12-10,destino,CAMPO MOURÃO,1.5,cfo,prata
+2026-12-10,destino,CAPELINHA,4.725,cfo,nanica
+2026-12-10,destino,CARATINGA,8.0,cfo,prata
+2026-12-10,destino,CARIACICA,6.0,cfo,prata
+2026-12-10,destino,CATALÃO,0.48,cfo,prata
+2026-12-10,destino,CATALÃO,0.203,cfoc,nanica
+2026-12-10,destino,CATALÃO,0.386,cfoc,outras
+2026-12-10,destino,CATALÃO,0.065,cfoc,prata
+2026-12-10,destino,CAXAMBU,0.5,cfo,prata
+2026-12-10,destino,CAXAMBU,16.0,cfoc,nanica
+2026-12-10,destino,CAXAMBU,10.0,cfoc,prata
+2026-12-10,destino,CONGONHAL,7.5,cfoc,nanica
+2026-12-10,destino,CONGONHAL,3.5,cfoc,prata
+2026-12-10,destino,CONSELHEIRO LAFAIETE,1.0,cfo,nanica
+2026-12-10,destino,CONSELHEIRO LAFAIETE,6.0,cfo,prata
+2026-12-10,destino,CONTAGEM,68.16,cfo,nanica
+2026-12-10,destino,CONTAGEM,2.7,cfo,outras
+2026-12-10,destino,CONTAGEM,82.095,cfo,prata
+2026-12-10,destino,CONTAGEM,96.6,cfoc,nanica
+2026-12-10,destino,CONTAGEM,40.72,cfoc,prata
+2026-12-10,destino,CUMARI,0.09,cfoc,outras
+2026-12-10,destino,DIVINÓPOLIS,10.5,cfo,prata
+2026-12-10,destino,FOZ DO IGUAÇU,11.172,cfo,prata
+2026-12-10,destino,FRANCA,22.88,cfo,nanica
+2026-12-10,destino,GUARATINGUETÁ,1.75,cfo,prata
+2026-12-10,destino,GUARULHOS,15.0,cfo,nanica
+2026-12-10,destino,INDAIATUBA,11.232,cfo,nanica
+2026-12-10,destino,ITAJUBÁ,9.0,cfo,nanica
+2026-12-10,destino,ITAJUBÁ,1.0,cfo,prata
+2026-12-10,destino,ITUMBIARA,0.08,cfoc,outras
+2026-12-10,destino,ITUMBIARA,0.108,cfoc,prata
+2026-12-10,destino,JALES,10.0,cfo,nanica
+2026-12-10,destino,JANAÚBA,32.88,cfo,nanica
+2026-12-10,destino,JORDÂNIA,0.8,cfo,prata
+2026-12-10,destino,JUIZ DE FORA,10.5,cfo,prata
+2026-12-10,destino,JUIZ DE FORA,1.68,cfoc,nanica
+2026-12-10,destino,JUIZ DE FORA,9.18,cfoc,prata
+2026-12-10,destino,JUNDIAÍ,45.9,cfo,nanica
+2026-12-10,destino,JUNDIAÍ,62.9,cfo,prata
+2026-12-10,destino,LAMBARI,2.0,cfo,prata
+2026-12-10,destino,LONDRINA,12.0,ptv,nanica
+2026-12-10,destino,LORENA,0.8,cfo,nanica
+2026-12-10,destino,LORENA,0.8,cfo,prata
+2026-12-10,destino,LOUVEIRA,6.4,cfo,nanica
+2026-12-10,destino,MINEIROS DO TIETÊ,3.075,cfo,prata
+2026-12-10,destino,MIRACATU,25.2,cfo,prata
+2026-12-10,destino,MONTES CLAROS,21.2,cfo,prata
+2026-12-10,destino,NITERÓI,24.0,cfo,prata
+2026-12-10,destino,NOVO ITACOLOMI,29.84,cfo,nanica
+2026-12-10,destino,OSASCO,57.412,cfo,nanica
+2026-12-10,destino,OSASCO,4.29,cfo,outras
+2026-12-10,destino,OSASCO,32.271,cfo,prata
+2026-12-10,destino,PARAIBUNA,5.0,cfo,nanica
+2026-12-10,destino,PEDRALVA,16.0,cfo,nanica
+2026-12-10,destino,PEDRALVA,10.0,cfo,prata
+2026-12-10,destino,PETRÓPOLIS,1.5,cfo,nanica
+2026-12-10,destino,PETRÓPOLIS,5.0,cfo,prata
+2026-12-10,destino,PINDAMONHANGABA,1.0,cfo,nanica
+2026-12-10,destino,PINDAMONHANGABA,1.0,cfo,prata
+2026-12-10,destino,PIRANGUÇU,35.0,cfo,nanica
+2026-12-10,destino,PIRANGUÇU,11.0,cfo,prata
+2026-12-10,destino,PORTO VELHO,22.8,cfo,prata
+2026-12-10,destino,POTIM,2.0,cfo,nanica
+2026-12-10,destino,QUIRINÓPOLIS,0.96,cfoc,nanica
+2026-12-10,destino,QUIRINÓPOLIS,0.4,cfoc,outras
+2026-12-10,destino,QUIRINÓPOLIS,1.12,cfoc,prata
+2026-12-10,destino,RIBEIRÃO DAS NEVES,13.68,cfo,nanica
+2026-12-10,destino,RIBEIRÃO DAS NEVES,21.8,cfo,prata
+2026-12-10,destino,RIBEIRÃO PRETO,83.166,cfo,nanica
+2026-12-10,destino,RIO DE JANEIRO,72.0,cfo,nanica
+2026-12-10,destino,RIO DE JANEIRO,168.35,cfo,prata
+2026-12-10,destino,RIO DE JANEIRO,14.2,cfoc,prata
+2026-12-10,destino,SALTINHO,12.0,cfo,nanica
+2026-12-10,destino,SANTA BÁRBARA DO TUGÚRIO,7.0,cfo,prata
+2026-12-10,destino,SANTO ANTÔNIO DO JARDIM,7.8,cfo,nanica
+2026-12-10,destino,SANTO ANTÔNIO DO JARDIM,7.2,cfo,prata
+2026-12-10,destino,SAPUCAÍ-MIRIM,4.0,cfoc,nanica
+2026-12-10,destino,SAPUCAÍ-MIRIM,8.0,cfoc,prata
+2026-12-10,destino,SEROPÉDICA,12.0,cfo,prata
+2026-12-10,destino,SÃO BERNARDO DO CAMPO,12.75,cfo,prata
+2026-12-10,destino,SÃO JOSÉ DO RIO PRETO,22.88,cfo,nanica
+2026-12-10,destino,SÃO JOSÉ DO RIO PRETO,24.192,cfo,prata
+2026-12-10,destino,SÃO JOÃO DA BOA VISTA,3.5,cfoc,nanica
+2026-12-10,destino,SÃO JOÃO DA BOA VISTA,4.5,cfoc,prata
+2026-12-10,destino,SÃO LOURENÇO,7.0,cfo,prata
+2026-12-10,destino,SÃO PAULO,115.145,cfo,nanica
+2026-12-10,destino,SÃO PAULO,0.075,cfo,outras
+2026-12-10,destino,SÃO PAULO,68.58,cfo,prata
+2026-12-10,destino,TABOÃO DA SERRA,16.5,cfo,nanica
+2026-12-10,destino,TABOÃO DA SERRA,20.65,cfo,prata
+2026-12-10,destino,TAUBATÉ,3.75,cfo,nanica
+2026-12-10,destino,TAUBATÉ,22.075,cfo,prata
+2026-12-10,destino,TOCANTINS,3.5,cfo,nanica
+2026-12-10,destino,TOCANTINS,3.5,cfo,prata
+2026-12-10,destino,TRÊS CORAÇÕES,5.0,cfo,prata
+2026-12-10,destino,TRÊS RIOS,0.015,cfo,outras
+2026-12-10,destino,TRÊS RIOS,0.9,cfo,prata
+2026-12-10,destino,TRÊS RIOS,0.18,cfoc,outras
+2026-12-10,destino,UBERLÂNDIA,30.2,cfo,nanica
+2026-12-10,destino,UBERLÂNDIA,13.5,cfo,outras
+2026-12-10,destino,UBERLÂNDIA,108.7,cfo,prata
+2026-12-10,destino,VARGINHA,3.5,cfo,prata
+2026-12-10,destino,VASSOURAS,0.1,cfoc,outras
+2026-12-10,destino,VOTORANTIM,11.52,cfo,prata
+2026-12-10,destino,VÁRZEA PAULISTA,21.0,cfo,nanica
+2026-12-10,origem,ANDRADAS,2.5,cfo,nanica
+2026-12-10,origem,ANDRADAS,2.5,cfo,prata
+2026-12-10,origem,ANDRADAS,3.5,cfoc,nanica
+2026-12-10,origem,ANDRADAS,4.5,cfoc,prata
+2026-12-10,origem,ARAÇUAÍ,113.15,cfo,prata
+2026-12-10,origem,ARCOS,6.3,cfoc,prata
+2026-12-10,origem,BOCAIÚVA,16.0,cfo,prata
+2026-12-10,origem,BRAZÓPOLIS,9.35,cfo,nanica
+2026-12-10,origem,BRAZÓPOLIS,32.1,cfo,prata
+2026-12-10,origem,BRUMADINHO,15.0,cfo,nanica
+2026-12-10,origem,BRUMADINHO,15.0,cfo,prata
+2026-12-10,origem,CAMPINA VERDE,2.7,cfo,outras
+2026-12-10,origem,CAMPINA VERDE,0.525,cfo,prata
+2026-12-10,origem,CONTAGEM,96.6,cfoc,nanica
+2026-12-10,origem,CONTAGEM,40.72,cfoc,prata
+2026-12-10,origem,CRISTINA,10.0,cfo,prata
+2026-12-10,origem,CURVELO,15.0,cfo,nanica
+2026-12-10,origem,CÁSSIA,11.52,cfo,prata
+2026-12-10,origem,DELFINÓPOLIS,11.232,cfo,nanica
+2026-12-10,origem,DELFINÓPOLIS,120.797,cfo,prata
+2026-12-10,origem,DESTERRO DO MELO,1.0,cfo,nanica
+2026-12-10,origem,DESTERRO DO MELO,6.0,cfo,prata
+2026-12-10,origem,ESPINOSA,12.0,cfo,prata
+2026-12-10,origem,INDIANÓPOLIS,15.0,cfo,prata
+2026-12-10,origem,ITACARAMBI,36.0,cfo,nanica
+2026-12-10,origem,ITAOBIM,10.0,cfo,prata
+2026-12-10,origem,JANAÚBA,38.0,cfo,prata
+2026-12-10,origem,JANAÚBA,12.0,ptv,nanica
+2026-12-10,origem,JAÍBA,612.488,cfo,nanica
+2026-12-10,origem,JAÍBA,6.855,cfo,outras
+2026-12-10,origem,JAÍBA,106.951,cfo,prata
+2026-12-10,origem,JAÍBA,20.79,cfoc,nanica
+2026-12-10,origem,JAÍBA,20.88,ptv,nanica
+2026-12-10,origem,JEQUITINHONHA,35.95,cfo,prata
+2026-12-10,origem,JESUÂNIA,13.0,cfo,prata
+2026-12-10,origem,JUIZ DE FORA,1.68,cfoc,nanica
+2026-12-10,origem,JUIZ DE FORA,0.28,cfoc,outras
+2026-12-10,origem,JUIZ DE FORA,9.18,cfoc,prata
+2026-12-10,origem,LAMBARI,5.0,cfo,prata
+2026-12-10,origem,LASSANCE,29.34,cfo,nanica
+2026-12-10,origem,LASSANCE,20.0,cfo,prata
+2026-12-10,origem,MANGA,20.88,cfo,nanica
+2026-12-10,origem,MARILAC,3.5,cfo,nanica
+2026-12-10,origem,MARILAC,9.5,cfo,prata
+2026-12-10,origem,MATIAS CARDOSO,19.8,cfo,nanica
+2026-12-10,origem,MATIAS CARDOSO,11.0,cfo,prata
+2026-12-10,origem,MONTES CLAROS,14.2,cfo,prata
+2026-12-10,origem,MONTES CLAROS,14.2,cfoc,prata
+2026-12-10,origem,NOVA PORTEIRINHA,133.742,cfo,prata
+2026-12-10,origem,PEDRALVA,24.0,cfo,nanica
+2026-12-10,origem,PEDRALVA,10.0,cfo,prata
+2026-12-10,origem,PEDRALVA,23.5,cfoc,nanica
+2026-12-10,origem,PEDRALVA,13.5,cfoc,prata
+2026-12-10,origem,PEDRAS DE MARIA DA CRUZ,18.0,cfo,nanica
+2026-12-10,origem,PIAU,1.5,cfo,nanica
+2026-12-10,origem,PIRANGUÇU,40.0,cfo,nanica
+2026-12-10,origem,PIRANGUÇU,11.0,cfo,prata
+2026-12-10,origem,PIRANGUÇU,4.0,cfoc,nanica
+2026-12-10,origem,PIRANGUÇU,8.0,cfoc,prata
+2026-12-10,origem,PIRAPORA,49.125,cfo,prata
+2026-12-10,origem,PONTO DOS VOLANTES,16.0,cfo,prata
+2026-12-10,origem,SÃO FRANCISCO,25.08,cfo,prata
+2026-12-10,origem,SÃO JOÃO BATISTA DO GLÓRIA,7.8,cfo,nanica
+2026-12-10,origem,SÃO JOÃO BATISTA DO GLÓRIA,19.95,cfo,prata
+2026-12-10,origem,UBERLÂNDIA,18.2,cfo,nanica
+2026-12-10,origem,UBERLÂNDIA,13.5,cfo,outras
+2026-12-10,origem,UBERLÂNDIA,86.18,cfo,prata
+2026-12-10,origem,UBERLÂNDIA,1.163,cfoc,nanica
+2026-12-10,origem,UBERLÂNDIA,0.956,cfoc,outras
+2026-12-10,origem,UBERLÂNDIA,1.293,cfoc,prata
+2026-12-10,origem,VERDELÂNDIA,20.04,cfo,nanica
+2026-12-10,origem,VERDELÂNDIA,0.075,cfo,outras
+2026-12-10,origem,VERDELÂNDIA,19.68,cfo,prata
+2026-12-11,destino,AMERICANA,23.1,cfo,nanica
+2026-12-11,destino,AMERICANA,36.75,cfo,prata
+2026-12-11,destino,APARECIDA DE GOIÂNIA,1.05,cfo,outras
+2026-12-11,destino,ARAÇATUBA,24.0,cfo,nanica
+2026-12-11,destino,ARCOS,9.45,cfo,prata
+2026-12-11,destino,BAURU,12.15,cfo,prata
+2026-12-11,destino,BOTELHOS,2.0,cfo,nanica
+2026-12-11,destino,BOTELHOS,2.0,cfo,prata
+2026-12-11,destino,BRASÍLIA,3.0,cfo,nanica
+2026-12-11,destino,BRASÍLIA,2.4,cfo,outras
+2026-12-11,destino,BRASÍLIA,5.7,cfo,prata
+2026-12-11,destino,CAMPINAS,128.49,cfo,nanica
+2026-12-11,destino,CAMPINAS,2.25,cfo,outras
+2026-12-11,destino,CAMPINAS,51.0,cfo,prata
+2026-12-11,destino,CAMPINAS,18.81,ptv,nanica
+2026-12-11,destino,CAMPINAS,1.98,ptv,prata
+2026-12-11,destino,CAMPO GRANDE,58.7,cfo,nanica
+2026-12-11,destino,CAMPO GRANDE,10.14,cfo,prata
+2026-12-11,destino,CAMPOS DO JORDÃO,0.5,cfo,nanica
+2026-12-11,destino,CAMPOS DO JORDÃO,0.5,cfo,prata
+2026-12-11,destino,CARATINGA,2.0,cfo,outras
+2026-12-11,destino,CARATINGA,2.0,cfo,prata
+2026-12-11,destino,CATALÃO,0.168,cfoc,nanica
+2026-12-11,destino,CATALÃO,0.216,cfoc,outras
+2026-12-11,destino,CATALÃO,0.144,cfoc,prata
+2026-12-11,destino,CHAPADÃO DO SUL,0.054,cfoc,outras
+2026-12-11,destino,CHAPADÃO DO SUL,0.19,cfoc,prata
+2026-12-11,destino,CONTAGEM,283.36,cfo,nanica
+2026-12-11,destino,CONTAGEM,1.5,cfo,outras
+2026-12-11,destino,CONTAGEM,182.715,cfo,prata
+2026-12-11,destino,CONTAGEM,21.45,cfoc,nanica
+2026-12-11,destino,CONTAGEM,7.035,cfoc,outras
+2026-12-11,destino,CONTAGEM,28.98,cfoc,prata
+2026-12-11,destino,CORONEL PACHECO,3.75,cfo,prata
+2026-12-11,destino,COSTA RICA,0.019,cfoc,nanica
+2026-12-11,destino,CRISTINA,12.0,cfo,prata
+2026-12-11,destino,CUIABÁ,19.24,cfo,nanica
+2026-12-11,destino,CUIABÁ,3.36,cfo,prata
+2026-12-11,destino,CURVELO,1.245,cfo,prata
+2026-12-11,destino,DOURADOS,18.0,cfo,nanica
+2026-12-11,destino,DOURADOS,0.84,cfo,prata
+2026-12-11,destino,FRANCA,14.0,cfo,nanica
+2026-12-11,destino,FRANCA,7.2,cfo,prata
+2026-12-11,destino,GOIÂNIA,6.88,cfo,outras
+2026-12-11,destino,GOIÂNIA,13.5,cfo,prata
+2026-12-11,destino,GUANHÃES,4.0,cfo,nanica
+2026-12-11,destino,GUANHÃES,11.0,cfo,prata
+2026-12-11,destino,GUARULHOS,13.5,cfo,nanica
+2026-12-11,destino,GUARULHOS,13.5,cfo,prata
+2026-12-11,destino,INDAIATUBA,4.8,cfo,prata
+2026-12-11,destino,INOCÊNCIA,0.057,cfoc,nanica
+2026-12-11,destino,INOCÊNCIA,0.018,cfoc,outras
+2026-12-11,destino,INOCÊNCIA,0.095,cfoc,prata
+2026-12-11,destino,IPAMERI,0.036,cfoc,nanica
+2026-12-11,destino,IPAMERI,0.146,cfoc,outras
+2026-12-11,destino,IPAMERI,0.024,cfoc,prata
+2026-12-11,destino,ITAJUBÁ,3.4,cfo,nanica
+2026-12-11,destino,ITAJUBÁ,8.9,cfo,prata
+2026-12-11,destino,ITAPERUNA,0.5,cfo,nanica
+2026-12-11,destino,ITAPERUNA,0.5,cfo,prata
+2026-12-11,destino,ITARIRI,37.575,cfo,nanica
+2026-12-11,destino,ITUMBIARA,0.219,cfoc,nanica
+2026-12-11,destino,ITUMBIARA,0.341,cfoc,outras
+2026-12-11,destino,ITUMBIARA,0.694,cfoc,prata
+2026-12-11,destino,JACAREÍ,0.21,cfo,outras
+2026-12-11,destino,JACAREÍ,7.0,cfo,prata
+2026-12-11,destino,JANAÚBA,35.73,cfo,nanica
+2026-12-11,destino,JANAÚBA,0.4,cfo,outras
+2026-12-11,destino,JANAÚBA,20.18,cfo,prata
+2026-12-11,destino,JAÍBA,14.08,cfo,nanica
+2026-12-11,destino,JUIZ DE FORA,5.4,cfo,nanica
+2026-12-11,destino,JUIZ DE FORA,5.0,cfo,prata
+2026-12-11,destino,JUNDIAÍ,19.6,cfo,nanica
+2026-12-11,destino,JUNDIAÍ,13.5,cfo,prata
+2026-12-11,destino,JUNDIAÍ,16.89,cfoc,nanica
+2026-12-11,destino,LONDRINA,7.6,cfoc,nanica
+2026-12-11,destino,LONDRINA,30.0,ptv,nanica
+2026-12-11,destino,LORENA,0.5,cfo,nanica
+2026-12-11,destino,LORENA,2.7,cfo,prata
+2026-12-11,destino,MARINGÁ,67.0,cfo,nanica
+2026-12-11,destino,MASSARANDUBA,4.0,cfo,nanica
+2026-12-11,destino,MIRACATU,92.4,cfo,nanica
+2026-12-11,destino,MIRACATU,12.6,cfo,prata
+2026-12-11,destino,MONTES CLAROS,81.636,cfo,nanica
+2026-12-11,destino,MONTES CLAROS,2.8,cfo,outras
+2026-12-11,destino,MONTES CLAROS,44.456,cfo,prata
+2026-12-11,destino,MONTES CLAROS,13.2,cfoc,prata
+2026-12-11,destino,NITERÓI,47.0,cfo,prata
+2026-12-11,destino,NOVA PORTEIRINHA,13.44,cfo,nanica
+2026-12-11,destino,OSASCO,26.34,cfo,nanica
+2026-12-11,destino,OSASCO,4.29,cfo,outras
+2026-12-11,destino,OSASCO,4.55,cfo,prata
+2026-12-11,destino,PARAOPEBA,15.0,cfo,nanica
+2026-12-11,destino,PARAÍSO DAS ÁGUAS,0.095,cfoc,nanica
+2026-12-11,destino,PARAÍSO DAS ÁGUAS,0.019,cfoc,outras
+2026-12-11,destino,PATOS DE MINAS,0.95,cfo,nanica
+2026-12-11,destino,PATOS DE MINAS,14.1,cfo,prata
+2026-12-11,destino,PIAU,2.0,cfo,prata
+2026-12-11,destino,PINDAMONHANGABA,3.0,cfo,prata
+2026-12-11,destino,PIRANGUÇU,3.5,cfo,nanica
+2026-12-11,destino,PIRANGUÇU,1.68,cfo,prata
+2026-12-11,destino,POUSO ALEGRE,3.66,cfoc,nanica
+2026-12-11,destino,POUSO ALEGRE,0.63,cfoc,outras
+2026-12-11,destino,POUSO ALEGRE,10.875,cfoc,prata
+2026-12-11,destino,POÇOS DE CALDAS,4.5,cfo,prata
+2026-12-11,destino,QUIRINÓPOLIS,0.19,cfoc,nanica
+2026-12-11,destino,QUIRINÓPOLIS,0.212,cfoc,outras
+2026-12-11,destino,QUIRINÓPOLIS,0.284,cfoc,prata
+2026-12-11,destino,RECREIO,2.4,cfo,prata
+2026-12-11,destino,RIBEIRÃO DAS NEVES,11.1,cfo,nanica
+2026-12-11,destino,RIBEIRÃO DAS NEVES,31.8,cfo,prata
+2026-12-11,destino,RIBEIRÃO PRETO,120.576,cfo,nanica
+2026-12-11,destino,RIBEIRÃO PRETO,29.91,cfo,prata
+2026-12-11,destino,RIBEIRÃO PRETO,20.79,cfoc,nanica
+2026-12-11,destino,RIO DE JANEIRO,99.06,cfo,nanica
+2026-12-11,destino,RIO DE JANEIRO,264.72,cfo,prata
+2026-12-11,destino,RIO DE JANEIRO,12.8,cfoc,nanica
+2026-12-11,destino,RIO DE JANEIRO,13.2,cfoc,prata
+2026-12-11,destino,RIO DE JANEIRO,15.2,ptv,prata
+2026-12-11,destino,RIO VERDE,0.133,cfoc,nanica
+2026-12-11,destino,RIO VERDE,0.091,cfoc,outras
+2026-12-11,destino,RIO VERDE,0.142,cfoc,prata
+2026-12-11,destino,SANTA BÁRBARA D'OESTE,6.5,cfo,prata
+2026-12-11,destino,SANTO ANTÔNIO DO JARDIM,6.0,cfo,prata
+2026-12-11,destino,SEROPÉDICA,20.0,cfo,prata
+2026-12-11,destino,SOROCABA,15.9,cfo,nanica
+2026-12-11,destino,SÃO BERNARDO DO CAMPO,18.9,cfo,prata
+2026-12-11,destino,SÃO JOSÉ DO RIO PRETO,56.928,cfo,nanica
+2026-12-11,destino,SÃO JOSÉ DOS CAMPOS,0.4,cfo,nanica
+2026-12-11,destino,SÃO JOSÉ DOS CAMPOS,5.2,cfo,prata
+2026-12-11,destino,SÃO JOSÉ DOS CAMPOS,7.0,cfoc,prata
+2026-12-11,destino,SÃO PAULO,146.22,cfo,nanica
+2026-12-11,destino,SÃO PAULO,1.935,cfo,outras
+2026-12-11,destino,SÃO PAULO,128.395,cfo,prata
+2026-12-11,destino,SÃO PAULO,19.76,cfoc,nanica
+2026-12-11,destino,SÃO PAULO,18.46,cfoc,prata
+2026-12-11,destino,SÃO PAULO,13.44,ptv,nanica
+2026-12-11,destino,TABOÃO DA SERRA,10.813,cfo,nanica
+2026-12-11,destino,TRÊS CORAÇÕES,13.05,cfoc,nanica
+2026-12-11,destino,TRÊS CORAÇÕES,0.3,cfoc,outras
+2026-12-11,destino,TRÊS CORAÇÕES,25.725,cfoc,prata
+2026-12-11,destino,TRÊS RIOS,0.9,cfo,prata
+2026-12-11,destino,UBERABA,3.0,cfo,prata
+2026-12-11,destino,UBERLÂNDIA,15.264,cfo,nanica
+2026-12-11,destino,UNAÍ,0.9,cfoc,nanica
+2026-12-11,destino,UNAÍ,0.9,cfoc,prata
+2026-12-11,destino,VARGINHA,12.0,cfoc,prata
+2026-12-11,destino,VÁRZEA PAULISTA,18.15,cfo,nanica
+2026-12-11,origem,ANDRADAS,4.5,cfo,prata
+2026-12-11,origem,ARAÇUAÍ,1.075,cfo,outras
+2026-12-11,origem,ARAÇUAÍ,56.075,cfo,prata
+2026-12-11,origem,BOTELHOS,2.0,cfo,nanica
+2026-12-11,origem,BOTELHOS,2.0,cfo,prata
+2026-12-11,origem,BRAZÓPOLIS,1.0,cfo,nanica
+2026-12-11,origem,BRAZÓPOLIS,6.2,cfo,prata
+2026-12-11,origem,BRAZÓPOLIS,7.0,cfoc,prata
+2026-12-11,origem,CANTAGALO,4.0,cfo,nanica
+2026-12-11,origem,CANTAGALO,11.0,cfo,prata
+2026-12-11,origem,CANÁPOLIS,6.88,cfo,outras
+2026-12-11,origem,CAPITÃO ENÉAS,26.64,cfo,nanica
+2026-12-11,origem,CAPITÃO ENÉAS,53.16,cfo,prata
+2026-12-11,origem,CARANGOLA,0.5,cfo,nanica
+2026-12-11,origem,CARANGOLA,0.5,cfo,prata
+2026-12-11,origem,CENTRALINA,3.45,cfo,outras
+2026-12-11,origem,CLARO DOS POÇÕES,19.0,cfo,prata
+2026-12-11,origem,CONTAGEM,21.45,cfoc,nanica
+2026-12-11,origem,CONTAGEM,7.035,cfoc,outras
+2026-12-11,origem,CONTAGEM,28.98,cfoc,prata
+2026-12-11,origem,CORINTO,3.0,cfo,nanica
+2026-12-11,origem,CORINTO,10.245,cfo,prata
+2026-12-11,origem,CRISTINA,12.0,cfoc,prata
+2026-12-11,origem,CÁSSIA,17.4,cfo,prata
+2026-12-11,origem,DELFINÓPOLIS,35.124,cfo,nanica
+2026-12-11,origem,DELFINÓPOLIS,0.21,cfo,outras
+2026-12-11,origem,DELFINÓPOLIS,159.26,cfo,prata
+2026-12-11,origem,FRANCISCO SÁ,17.4,cfo,nanica
+2026-12-11,origem,GONÇALVES,2.8,cfo,prata
+2026-12-11,origem,INDIANÓPOLIS,15.0,cfo,prata
+2026-12-11,origem,ITACARAMBI,32.0,cfo,nanica
+2026-12-11,origem,ITAOBIM,12.0,cfo,prata
+2026-12-11,origem,ITINGA,29.0,cfo,prata
+2026-12-11,origem,JANAÚBA,13.12,cfo,nanica
+2026-12-11,origem,JANAÚBA,92.27,cfo,prata
+2026-12-11,origem,JANAÚBA,15.2,ptv,prata
+2026-12-11,origem,JAÍBA,1052.595,cfo,nanica
+2026-12-11,origem,JAÍBA,12.1,cfo,outras
+2026-12-11,origem,JAÍBA,121.811,cfo,prata
+2026-12-11,origem,JAÍBA,7.6,cfoc,nanica
+2026-12-11,origem,JAÍBA,48.81,ptv,nanica
+2026-12-11,origem,JAÍBA,1.98,ptv,prata
+2026-12-11,origem,LASSANCE,11.2,cfo,nanica
+2026-12-11,origem,LASSANCE,53.3,cfo,prata
+2026-12-11,origem,MANGA,22.0,cfo,nanica
+2026-12-11,origem,MARILAC,15.0,cfo,nanica
+2026-12-11,origem,MARILAC,42.0,cfo,prata
+2026-12-11,origem,MATIAS CARDOSO,27.0,cfo,nanica
+2026-12-11,origem,MATIAS CARDOSO,34.96,cfo,prata
+2026-12-11,origem,MONTES CLAROS,106.24,cfo,nanica
+2026-12-11,origem,MONTES CLAROS,24.46,cfo,prata
+2026-12-11,origem,MONTES CLAROS,70.24,cfoc,nanica
+2026-12-11,origem,MONTES CLAROS,44.86,cfoc,prata
+2026-12-11,origem,NOVA PORTEIRINHA,20.813,cfo,nanica
+2026-12-11,origem,NOVA PORTEIRINHA,149.79,cfo,prata
+2026-12-11,origem,NOVA PORTEIRINHA,13.44,ptv,nanica
+2026-12-11,origem,NOVA UNIÃO,90.0,cfo,nanica
+2026-12-11,origem,PARAISÓPOLIS,0.4,cfo,nanica
+2026-12-11,origem,PARAISÓPOLIS,2.4,cfo,prata
+2026-12-11,origem,PARAOPEBA,15.0,cfo,nanica
+2026-12-11,origem,PAULISTAS,2.37,cfo,nanica
+2026-12-11,origem,PAULISTAS,14.445,cfo,prata
+2026-12-11,origem,PEDRALVA,12.0,cfo,prata
+2026-12-11,origem,PIAU,2.0,cfo,prata
+2026-12-11,origem,PIRAPORA,0.95,cfo,nanica
+2026-12-11,origem,PIRAPORA,52.305,cfo,prata
+2026-12-11,origem,POUSO ALEGRE,3.66,cfoc,nanica
+2026-12-11,origem,POUSO ALEGRE,0.63,cfoc,outras
+2026-12-11,origem,POUSO ALEGRE,10.875,cfoc,prata
+2026-12-11,origem,SANTO HIPÓLITO,12.0,cfo,prata
+2026-12-11,origem,SIMONÉSIA,2.0,cfo,outras
+2026-12-11,origem,SIMONÉSIA,2.0,cfo,prata
+2026-12-11,origem,SÃO FRANCISCO,15.12,cfo,prata
+2026-12-11,origem,SÃO FRANCISCO,0.9,cfoc,nanica
+2026-12-11,origem,SÃO FRANCISCO,0.9,cfoc,prata
+2026-12-11,origem,SÃO JOÃO BATISTA DO GLÓRIA,9.45,cfo,prata
+2026-12-11,origem,SÃO JOÃO DA PONTE,10.0,cfo,prata
+2026-12-11,origem,TOCANTINS,2.4,cfo,prata
+2026-12-11,origem,TRÊS CORAÇÕES,13.05,cfoc,nanica
+2026-12-11,origem,TRÊS CORAÇÕES,0.3,cfoc,outras
+2026-12-11,origem,TRÊS CORAÇÕES,25.725,cfoc,prata
+2026-12-11,origem,UBERLÂNDIA,0.917,cfoc,nanica
+2026-12-11,origem,UBERLÂNDIA,1.097,cfoc,outras
+2026-12-11,origem,UBERLÂNDIA,1.573,cfoc,prata
+2026-12-11,origem,VERDELÂNDIA,5.0,cfo,nanica
+2026-12-11,origem,VERDELÂNDIA,33.44,cfo,prata
+2026-12-11,origem,VÁRZEA DA PALMA,4.0,cfo,nanica
+2026-12-11,origem,VÁRZEA DA PALMA,8.7,cfo,prata
+2026-12-12,destino,CAMPINAS,21.6,cfo,nanica
+2026-12-12,destino,CAMPINAS,11.52,cfo,prata
+2026-12-12,destino,CASSILÂNDIA,0.054,cfoc,prata
+2026-12-12,destino,CHAPADÃO DO SUL,0.02,cfoc,nanica
+2026-12-12,destino,CHAPADÃO DO SUL,0.02,cfoc,outras
+2026-12-12,destino,CHAPADÃO DO SUL,0.018,cfoc,prata
+2026-12-12,destino,CONTAGEM,16.52,cfo,nanica
+2026-12-12,destino,CONTAGEM,53.05,cfo,prata
+2026-12-12,destino,INOCÊNCIA,0.42,cfoc,nanica
+2026-12-12,destino,INOCÊNCIA,0.04,cfoc,outras
+2026-12-12,destino,INOCÊNCIA,0.306,cfoc,prata
+2026-12-12,destino,ITARIRI,20.0,cfo,prata
+2026-12-12,destino,JANAÚBA,12.0,cfo,prata
+2026-12-12,destino,JUIZ DE FORA,1.5,cfo,nanica
+2026-12-12,destino,JUIZ DE FORA,0.15,cfo,outras
+2026-12-12,destino,JUIZ DE FORA,1.5,cfo,prata
+2026-12-12,destino,JUNDIAÍ,13.5,cfo,nanica
+2026-12-12,destino,JUNDIAÍ,12.0,cfo,prata
+2026-12-12,destino,MIRACATU,19.8,cfo,nanica
+2026-12-12,destino,PARANAÍBA,0.1,cfoc,outras
+2026-12-12,destino,PARANAÍBA,0.09,cfoc,prata
+2026-12-12,destino,RIBEIRÃO DAS NEVES,12.0,cfo,prata
+2026-12-12,destino,RIO DE JANEIRO,10.0,cfo,nanica
+2026-12-12,destino,RIO DE JANEIRO,35.4,cfo,prata
+2026-12-12,destino,SÃO BERNARDO DO CAMPO,22.5,cfo,nanica
+2026-12-12,destino,SÃO CAETANO DO SUL,8.1,cfo,nanica
+2026-12-12,destino,SÃO CAETANO DO SUL,4.05,cfo,prata
+2026-12-12,destino,TRÊS RIOS,1.5,cfo,nanica
+2026-12-12,destino,TRÊS RIOS,0.03,cfo,outras
+2026-12-12,destino,TRÊS RIOS,1.605,cfo,prata
+2026-12-12,destino,VOLTA REDONDA,8.16,cfo,nanica
+2026-12-12,destino,VÁRZEA PAULISTA,14.1,cfo,nanica
+2026-12-12,origem,CAPITÃO ENÉAS,13.5,cfo,nanica
+2026-12-12,origem,ESPINOSA,20.0,cfo,prata
+2026-12-12,origem,JANAÚBA,11.52,cfo,prata
+2026-12-12,origem,JAÍBA,93.18,cfo,nanica
+2026-12-12,origem,JAÍBA,0.18,cfo,outras
+2026-12-12,origem,JAÍBA,3.105,cfo,prata
+2026-12-12,origem,JEQUITINHONHA,13.05,cfo,prata
+2026-12-12,origem,MARILAC,27.0,cfo,prata
+2026-12-12,origem,MATIAS CARDOSO,22.5,cfo,nanica
+2026-12-12,origem,MATIAS CARDOSO,39.0,cfo,prata
+2026-12-12,origem,MONTES CLAROS,20.0,cfo,prata
+2026-12-12,origem,NOVA PORTEIRINHA,5.0,cfo,prata
+2026-12-12,origem,PIRAPORA,8.1,cfo,nanica
+2026-12-12,origem,PIRAPORA,24.45,cfo,prata
+2026-12-12,origem,UBERLÂNDIA,0.44,cfoc,nanica
+2026-12-12,origem,UBERLÂNDIA,0.16,cfoc,outras
+2026-12-12,origem,UBERLÂNDIA,0.468,cfoc,prata
+2026-12-13,destino,CAMPINAS,12.96,cfo,nanica
+2026-12-13,destino,SÃO PAULO,13.3,cfo,prata
+2026-12-13,destino,VÁRZEA PAULISTA,13.5,cfo,nanica
+2026-12-13,origem,ARAÇUAÍ,13.3,cfo,prata
+2026-12-13,origem,JAÍBA,26.46,cfo,nanica
+2026-12-14,destino,AMERICANA,23.1,cfo,nanica
+2026-12-14,destino,ARAÇATUBA,18.0,cfo,nanica
+2026-12-14,destino,ARAÇATUBA,13.5,cfo,prata
+2026-12-14,destino,BARBACENA,4.5,cfo,nanica
+2026-12-14,destino,BARBACENA,4.5,cfo,prata
+2026-12-14,destino,BELO HORIZONTE,5.0,cfo,prata
+2026-12-14,destino,BRASÍLIA,1.26,cfo,nanica
+2026-12-14,destino,BRASÍLIA,13.5,cfo,outras
+2026-12-14,destino,BRASÍLIA,4.5,cfo,prata
+2026-12-14,destino,BRAZÓPOLIS,10.0,cfo,prata
+2026-12-14,destino,CAIEIRAS,21.0,cfo,nanica
+2026-12-14,destino,CAMPINAS,109.697,cfo,nanica
+2026-12-14,destino,CAMPINAS,44.76,cfo,prata
+2026-12-14,destino,CAMPINAS,21.6,ptv,nanica
+2026-12-14,destino,CAMPO GRANDE,106.64,cfo,nanica
+2026-12-14,destino,CAMPO GRANDE,3.0,cfo,prata
+2026-12-14,destino,CAPELINHA,2.7,cfo,nanica
+2026-12-14,destino,CATALÃO,0.48,cfo,prata
+2026-12-14,destino,CATALÃO,0.152,cfoc,nanica
+2026-12-14,destino,CATALÃO,0.386,cfoc,outras
+2026-12-14,destino,CATALÃO,0.065,cfoc,prata
+2026-12-14,destino,CONTAGEM,48.0,cfo,nanica
+2026-12-14,destino,CONTAGEM,6.0,cfo,outras
+2026-12-14,destino,CONTAGEM,147.45,cfo,prata
+2026-12-14,destino,CONTAGEM,62.685,cfoc,nanica
+2026-12-14,destino,CONTAGEM,0.3,cfoc,outras
+2026-12-14,destino,CONTAGEM,72.6,cfoc,prata
+2026-12-14,destino,COSMÓPOLIS,3.55,cfo,outras
+2026-12-14,destino,COSMÓPOLIS,18.75,cfo,prata
+2026-12-14,destino,CRISTINA,22.0,cfo,nanica
+2026-12-14,destino,CRISTINA,3.0,cfo,outras
+2026-12-14,destino,CRISTINA,5.0,cfo,prata
+2026-12-14,destino,CUIABÁ,21.76,cfo,nanica
+2026-12-14,destino,CUIABÁ,1.6,cfo,prata
+2026-12-14,destino,CUMARI,0.054,cfoc,outras
+2026-12-14,destino,CURITIBA,29.04,cfo,nanica
+2026-12-14,destino,CURVELO,5.0,cfoc,prata
+2026-12-14,destino,DIADEMA,13.5,cfo,prata
+2026-12-14,destino,DIVINÓPOLIS,9.87,cfo,prata
+2026-12-14,destino,DUQUE DE CAXIAS,10.0,cfo,prata
+2026-12-14,destino,FRANCA,15.0,cfo,nanica
+2026-12-14,destino,GUARULHOS,13.5,cfo,nanica
+2026-12-14,destino,JACAREÍ,19.0,cfo,nanica
+2026-12-14,destino,JALES,10.0,cfo,nanica
+2026-12-14,destino,JANAÚBA,44.7,cfo,nanica
+2026-12-14,destino,JANAÚBA,35.0,cfo,prata
+2026-12-14,destino,JUIZ DE FORA,6.75,cfo,nanica
+2026-12-14,destino,JUIZ DE FORA,2.0,cfo,prata
+2026-12-14,destino,JUNDIAÍ,33.0,cfo,nanica
+2026-12-14,destino,JUNDIAÍ,12.6,cfo,prata
+2026-12-14,destino,MARINGÁ,20.0,cfo,nanica
+2026-12-14,destino,MARÍLIA,21.0,cfo,nanica
+2026-12-14,destino,MASSARANDUBA,4.0,cfo,nanica
+2026-12-14,destino,MONTES CLAROS,5.0,cfo,outras
+2026-12-14,destino,MONTES CLAROS,50.77,cfo,prata
+2026-12-14,destino,MONTES CLAROS,18.9,cfoc,prata
+2026-12-14,destino,NITERÓI,9.0,cfo,prata
+2026-12-14,destino,OSASCO,40.89,cfo,nanica
+2026-12-14,destino,OSASCO,3.77,cfo,outras
+2026-12-14,destino,OSASCO,15.33,cfo,prata
+2026-12-14,destino,PARAOPEBA,60.0,cfo,nanica
+2026-12-14,destino,PARAÍBA DO SUL,0.12,cfoc,outras
+2026-12-14,destino,PETRÓPOLIS,5.0,cfo,prata
+2026-12-14,destino,PETRÓPOLIS,0.1,cfoc,outras
+2026-12-14,destino,PIRACICABA,15.0,cfo,nanica
+2026-12-14,destino,PIRAPORA,20.0,cfo,prata
+2026-12-14,destino,QUIRINÓPOLIS,0.64,cfoc,nanica
+2026-12-14,destino,QUIRINÓPOLIS,0.52,cfoc,outras
+2026-12-14,destino,QUIRINÓPOLIS,1.2,cfoc,prata
+2026-12-14,destino,RESENDE,0.4,cfoc,nanica
+2026-12-14,destino,RIBEIRÃO DAS NEVES,13.68,cfo,nanica
+2026-12-14,destino,RIBEIRÃO DAS NEVES,10.8,cfo,prata
+2026-12-14,destino,RIBEIRÃO DAS NEVES,12.0,cfoc,prata
+2026-12-14,destino,RIBEIRÃO DAS NEVES,15.0,ptv,prata
+2026-12-14,destino,RIBEIRÃO PRETO,72.86,cfo,nanica
+2026-12-14,destino,RIBEIRÃO PRETO,5.85,cfo,outras
+2026-12-14,destino,RIBEIRÃO PRETO,11.55,cfo,prata
+2026-12-14,destino,RIBEIRÃO PRETO,23.1,ptv,nanica
+2026-12-14,destino,RIO DE JANEIRO,47.08,cfo,nanica
+2026-12-14,destino,RIO DE JANEIRO,266.34,cfo,prata
+2026-12-14,destino,RIO DE JANEIRO,12.07,cfoc,prata
+2026-12-14,destino,SANTO ANTÔNIO DO JARDIM,14.688,cfo,nanica
+2026-12-14,destino,SEROPÉDICA,12.0,cfo,prata
+2026-12-14,destino,SUMARÉ,26.7,cfoc,prata
+2026-12-14,destino,SÃO BERNARDO DO CAMPO,23.1,cfo,nanica
+2026-12-14,destino,SÃO GONÇALO,8.0,cfo,prata
+2026-12-14,destino,SÃO JOSÉ DO RIO PRETO,11.28,cfo,prata
+2026-12-14,destino,SÃO JOSÉ DOS CAMPOS,1.0,cfo,nanica
+2026-12-14,destino,SÃO PAULO,44.44,cfo,nanica
+2026-12-14,destino,SÃO PAULO,1.44,cfo,outras
+2026-12-14,destino,SÃO PAULO,55.32,cfo,prata
+2026-12-14,destino,SÃO PAULO,16.0,cfoc,nanica
+2026-12-14,destino,SÃO PAULO,20.0,ptv,prata
+2026-12-14,destino,TABOÃO DA SERRA,15.0,cfo,prata
+2026-12-14,destino,TAUBATÉ,2.2,cfo,nanica
+2026-12-14,destino,TAUBATÉ,15.3,cfoc,prata
+2026-12-14,destino,TRÊS RIOS,5.0,cfo,nanica
+2026-12-14,destino,TRÊS RIOS,0.03,cfo,outras
+2026-12-14,destino,TRÊS RIOS,3.8,cfo,prata
+2026-12-14,destino,TRÊS RIOS,0.12,cfoc,outras
+2026-12-14,destino,UBERLÂNDIA,10.0,cfo,nanica
+2026-12-14,destino,UBERLÂNDIA,3.0,cfo,outras
+2026-12-14,destino,UBERLÂNDIA,45.33,cfo,prata
+2026-12-14,destino,VOLTA REDONDA,5.6,cfoc,nanica
+2026-12-14,destino,VOLTA REDONDA,0.4,cfoc,prata
+2026-12-14,destino,VÁRZEA PAULISTA,47.7,cfo,nanica
+2026-12-14,destino,VÁRZEA PAULISTA,18.0,cfo,prata
+2026-12-14,origem,ANDRADAS,7.8,cfoc,prata
+2026-12-14,origem,ARAÇUAÍ,42.35,cfo,prata
+2026-12-14,origem,BRAZÓPOLIS,2.2,cfo,nanica
+2026-12-14,origem,CANÁPOLIS,5.85,cfo,outras
+2026-12-14,origem,CAPITÃO ENÉAS,19.2,cfo,nanica
+2026-12-14,origem,CAPITÃO ENÉAS,54.66,cfo,prata
+2026-12-14,origem,CLARO DOS POÇÕES,2.0,cfo,outras
+2026-12-14,origem,CONTAGEM,5.685,cfoc,nanica
+2026-12-14,origem,CONTAGEM,0.3,cfoc,outras
+2026-12-14,origem,CONTAGEM,8.4,cfoc,prata
+2026-12-14,origem,CRISTINA,22.0,cfo,nanica
+2026-12-14,origem,CRISTINA,3.0,cfo,outras
+2026-12-14,origem,CRISTINA,5.0,cfo,prata
+2026-12-14,origem,CRISTINA,6.0,cfoc,nanica
+2026-12-14,origem,CRISTINA,0.4,cfoc,prata
+2026-12-14,origem,CURVELO,5.0,cfo,prata
+2026-12-14,origem,CURVELO,5.0,cfoc,prata
+2026-12-14,origem,CÁSSIA,11.52,cfo,prata
+2026-12-14,origem,DELFINÓPOLIS,17.05,cfo,outras
+2026-12-14,origem,DELFINÓPOLIS,110.04,cfo,prata
+2026-12-14,origem,DOM CAVATI,3.0,cfo,nanica
+2026-12-14,origem,DOM CAVATI,6.0,cfo,outras
+2026-12-14,origem,DOM CAVATI,3.0,cfo,prata
+2026-12-14,origem,ESPINOSA,43.0,cfo,prata
+2026-12-14,origem,FRANCISCO SÁ,21.0,cfo,nanica
+2026-12-14,origem,GONÇALVES,1.0,cfo,nanica
+2026-12-14,origem,JANAÚBA,20.0,cfo,nanica
+2026-12-14,origem,JANAÚBA,119.48,cfo,prata
+2026-12-14,origem,JANAÚBA,35.0,ptv,prata
+2026-12-14,origem,JAÍBA,731.937,cfo,nanica
+2026-12-14,origem,JAÍBA,8.24,cfo,outras
+2026-12-14,origem,JAÍBA,61.55,cfo,prata
+2026-12-14,origem,JAÍBA,16.0,cfoc,nanica
+2026-12-14,origem,JAÍBA,44.7,ptv,nanica
+2026-12-14,origem,JEQUITINHONHA,49.76,cfo,prata
+2026-12-14,origem,JUIZ DE FORA,0.34,cfoc,outras
+2026-12-14,origem,LASSANCE,75.8,cfo,prata
+2026-12-14,origem,MANGA,22.0,cfo,nanica
+2026-12-14,origem,MARILAC,15.0,cfo,prata
+2026-12-14,origem,MONTES CLAROS,34.0,cfo,nanica
+2026-12-14,origem,MONTES CLAROS,64.1,cfo,prata
+2026-12-14,origem,MONTES CLAROS,65.17,cfoc,prata
+2026-12-14,origem,NOVA PORTEIRINHA,7.0,cfo,nanica
+2026-12-14,origem,NOVA PORTEIRINHA,105.74,cfo,prata
+2026-12-14,origem,NOVA UNIÃO,57.0,cfoc,nanica
+2026-12-14,origem,NOVA UNIÃO,48.0,cfoc,prata
+2026-12-14,origem,PARAOPEBA,60.0,cfo,nanica
+2026-12-14,origem,PEDRALVA,10.0,cfo,prata
+2026-12-14,origem,PIRAPORA,24.5,cfo,prata
+2026-12-14,origem,PIRAPORA,28.2,cfoc,prata
+2026-12-14,origem,SANTA BÁRBARA DO TUGÚRIO,4.5,cfo,nanica
+2026-12-14,origem,SANTA BÁRBARA DO TUGÚRIO,4.5,cfo,prata
+2026-12-14,origem,SÃO FRANCISCO,17.0,cfo,prata
+2026-12-14,origem,SÃO JOÃO DA PONTE,10.0,cfo,prata
+2026-12-14,origem,UBERLÂNDIA,3.0,cfo,nanica
+2026-12-14,origem,UBERLÂNDIA,3.0,cfo,outras
+2026-12-14,origem,UBERLÂNDIA,14.48,cfo,prata
+2026-12-14,origem,UBERLÂNDIA,0.792,cfoc,nanica
+2026-12-14,origem,UBERLÂNDIA,0.96,cfoc,outras
+2026-12-14,origem,UBERLÂNDIA,1.265,cfoc,prata
+2026-12-14,origem,VERDELÂNDIA,25.5,cfo,nanica
+2026-12-14,origem,VERDELÂNDIA,48.05,cfo,prata
+2026-12-14,origem,VÁRZEA DA PALMA,15.948,cfo,nanica
+2026-12-14,origem,VÁRZEA DA PALMA,4.5,cfo,prata
+2026-12-15,destino,ABRE CAMPO,0.4,cfo,nanica
+2026-12-15,destino,ABRE CAMPO,1.6,cfo,outras
+2026-12-15,destino,ABRE CAMPO,2.5,cfo,prata
+2026-12-15,destino,AMERICANA,22.5,cfo,nanica
+2026-12-15,destino,AMERICANA,13.5,cfo,prata
+2026-12-15,destino,APARECIDA DE GOIÂNIA,4.725,cfo,outras
+2026-12-15,destino,APARECIDA DE GOIÂNIA,9.45,cfo,prata
+2026-12-15,destino,ARAÇATUBA,23.98,cfo,nanica
+2026-12-15,destino,ARCOS,9.45,cfo,prata
+2026-12-15,destino,BRASÍLIA,0.3,cfo,nanica
+2026-12-15,destino,BRASÍLIA,18.6,cfo,prata
+2026-12-15,destino,BRAZÓPOLIS,14.0,cfo,prata
+2026-12-15,destino,CAJATI,12.75,cfo,nanica
+2026-12-15,destino,CAJATI,0.45,cfo,outras
+2026-12-15,destino,CAJATI,2.85,cfo,prata
+2026-12-15,destino,CAJURI,5.0,cfo,prata
+2026-12-15,destino,CAMPINAS,65.61,cfo,nanica
+2026-12-15,destino,CAMPINAS,35.645,cfo,prata
+2026-12-15,destino,CAMPO GRANDE,36.24,cfo,nanica
+2026-12-15,destino,CAMPO GRANDE,8.0,cfo,prata
+2026-12-15,destino,CONTAGEM,78.325,cfo,nanica
+2026-12-15,destino,CONTAGEM,164.95,cfo,prata
+2026-12-15,destino,CONTAGEM,58.185,cfoc,nanica
+2026-12-15,destino,CONTAGEM,4.32,cfoc,outras
+2026-12-15,destino,CONTAGEM,150.739,cfoc,prata
+2026-12-15,destino,CUIABÁ,19.24,cfo,nanica
+2026-12-15,destino,CUIABÁ,3.36,cfo,prata
+2026-12-15,destino,CURVELO,1.245,cfo,prata
+2026-12-15,destino,DIVINÓPOLIS,7.5,cfo,prata
+2026-12-15,destino,ESTRELA D'OESTE,9.5,cfo,nanica
+2026-12-15,destino,FRANCA,14.0,cfo,nanica
+2026-12-15,destino,GOIÂNIA,21.9,cfo,prata
+2026-12-15,destino,GUARULHOS,13.5,cfo,nanica
+2026-12-15,destino,ITAJUBÁ,2.0,cfo,nanica
+2026-12-15,destino,ITAJUBÁ,2.0,cfo,prata
+2026-12-15,destino,ITAPERUNA,0.5,cfo,nanica
+2026-12-15,destino,ITAPERUNA,0.5,cfo,prata
+2026-12-15,destino,ITARIRI,40.0,cfo,nanica
+2026-12-15,destino,ITARIRI,26.668,cfo,prata
+2026-12-15,destino,JANAÚBA,25.0,cfo,nanica
+2026-12-15,destino,JANAÚBA,7.5,cfo,prata
+2026-12-15,destino,JUNDIAÍ,55.6,cfo,nanica
+2026-12-15,destino,JUNDIAÍ,23.9,cfo,prata
+2026-12-15,destino,LASSANCE,25.0,cfo,prata
+2026-12-15,destino,LONDRINA,15.04,cfo,nanica
+2026-12-15,destino,MARINGÁ,19.0,cfo,nanica
+2026-12-15,destino,MARÍLIA,23.1,cfo,nanica
+2026-12-15,destino,MASSARANDUBA,4.0,cfo,nanica
+2026-12-15,destino,MONTES CLAROS,45.77,cfo,nanica
+2026-12-15,destino,MONTES CLAROS,2.8,cfo,outras
+2026-12-15,destino,NITERÓI,9.0,cfo,nanica
+2026-12-15,destino,NITERÓI,27.0,cfo,prata
+2026-12-15,destino,NOVO ITACOLOMI,16.0,cfo,nanica
+2026-12-15,destino,OSASCO,58.87,cfo,nanica
+2026-12-15,destino,OSASCO,25.745,cfo,prata
+2026-12-15,destino,PARACATU,3.06,cfo,prata
+2026-12-15,destino,PARAOPEBA,60.0,cfo,nanica
+2026-12-15,destino,PARAOPEBA,45.0,cfo,prata
+2026-12-15,destino,PEDRA AZUL,2.4,cfo,prata
+2026-12-15,destino,PIAU,45.0,cfoc,nanica
+2026-12-15,destino,PIAU,2.5,cfoc,prata
+2026-12-15,destino,PONTA PORÃ,18.0,cfo,nanica
+2026-12-15,destino,PONTA PORÃ,1.68,cfo,prata
+2026-12-15,destino,POÇOS DE CALDAS,9.3,cfo,prata
+2026-12-15,destino,QUIRINÓPOLIS,0.32,cfoc,nanica
+2026-12-15,destino,QUIRINÓPOLIS,0.216,cfoc,outras
+2026-12-15,destino,QUIRINÓPOLIS,0.8,cfoc,prata
+2026-12-15,destino,RIBEIRÃO DAS NEVES,8.1,cfo,nanica
+2026-12-15,destino,RIBEIRÃO DAS NEVES,22.8,cfo,prata
+2026-12-15,destino,RIBEIRÃO PRETO,80.731,cfo,nanica
+2026-12-15,destino,RIBEIRÃO PRETO,20.79,cfo,prata
+2026-12-15,destino,RIBEIRÃO PRETO,20.79,cfoc,nanica
+2026-12-15,destino,RIO DE JANEIRO,99.86,cfo,nanica
+2026-12-15,destino,RIO DE JANEIRO,10.0,cfo,outras
+2026-12-15,destino,RIO DE JANEIRO,233.74,cfo,prata
+2026-12-15,destino,SANTO ANTÔNIO DO JARDIM,4.8,cfo,prata
+2026-12-15,destino,SOROCABA,9.45,cfo,prata
+2026-12-15,destino,SUMARÉ,13.5,cfoc,nanica
+2026-12-15,destino,SUZANO,11.52,cfo,prata
+2026-12-15,destino,SÃO FRANCISCO,8.0,cfo,nanica
+2026-12-15,destino,SÃO JOSÉ DO RIO PRETO,19.56,cfo,nanica
+2026-12-15,destino,SÃO PAULO,63.745,cfo,nanica
+2026-12-15,destino,SÃO PAULO,96.98,cfo,prata
+2026-12-15,destino,TABOÃO DA SERRA,7.6,cfo,prata
+2026-12-15,destino,TAUBATÉ,7.5,cfoc,nanica
+2026-12-15,destino,TAUBATÉ,3.0,cfoc,prata
+2026-12-15,destino,UBERLÂNDIA,29.088,cfo,nanica
+2026-12-15,destino,UBERLÂNDIA,10.0,cfo,outras
+2026-12-15,destino,VARGINHA,15.0,cfo,prata
+2026-12-15,destino,VOLTA REDONDA,3.6,cfo,nanica
+2026-12-15,destino,VOLTA REDONDA,7.0,cfo,prata
+2026-12-15,destino,VOTORANTIM,13.24,cfo,prata
+2026-12-15,destino,VÁRZEA PAULISTA,39.55,cfo,nanica
+2026-12-15,origem,ABRE CAMPO,0.4,cfo,nanica
+2026-12-15,origem,ABRE CAMPO,1.6,cfo,outras
+2026-12-15,origem,ABRE CAMPO,2.5,cfo,prata
+2026-12-15,origem,ANDRADAS,4.5,cfo,prata
+2026-12-15,origem,ARAÇUAÍ,6.0,cfo,nanica
+2026-12-15,origem,ARAÇUAÍ,74.34,cfo,prata
+2026-12-15,origem,BELO HORIZONTE,26.835,cfoc,nanica
+2026-12-15,origem,BELO HORIZONTE,4.32,cfoc,outras
+2026-12-15,origem,BELO HORIZONTE,45.629,cfoc,prata
+2026-12-15,origem,BRAZÓPOLIS,2.0,cfo,nanica
+2026-12-15,origem,BRAZÓPOLIS,31.0,cfo,prata
+2026-12-15,origem,CAJURI,5.0,cfo,prata
+2026-12-15,origem,CANÁPOLIS,10.0,cfo,outras
+2026-12-15,origem,CAPITÃO ENÉAS,9.0,cfo,nanica
+2026-12-15,origem,CAPITÃO ENÉAS,10.0,cfo,prata
+2026-12-15,origem,CARANGOLA,0.5,cfo,nanica
+2026-12-15,origem,CARANGOLA,0.5,cfo,prata
+2026-12-15,origem,CONTAGEM,31.35,cfoc,nanica
+2026-12-15,origem,CONTAGEM,78.11,cfoc,prata
+2026-12-15,origem,CORINTO,13.824,cfo,nanica
+2026-12-15,origem,CORINTO,1.245,cfo,prata
+2026-12-15,origem,CÁSSIA,22.95,cfo,prata
+2026-12-15,origem,DELFINÓPOLIS,42.344,cfo,nanica
+2026-12-15,origem,DELFINÓPOLIS,0.45,cfo,outras
+2026-12-15,origem,DELFINÓPOLIS,135.473,cfo,prata
+2026-12-15,origem,ESPINOSA,13.0,cfo,prata
+2026-12-15,origem,FRANCISCO SÁ,6.4,cfo,prata
+2026-12-15,origem,IGARAPÉ,15.0,cfo,nanica
+2026-12-15,origem,ITACARAMBI,105.0,cfo,nanica
+2026-12-15,origem,ITINGA,22.0,cfo,prata
+2026-12-15,origem,JANAÚBA,15.04,cfo,nanica
+2026-12-15,origem,JANAÚBA,82.9,cfo,prata
+2026-12-15,origem,JAÍBA,639.156,cfo,nanica
+2026-12-15,origem,JAÍBA,7.525,cfo,outras
+2026-12-15,origem,JAÍBA,125.295,cfo,prata
+2026-12-15,origem,JEQUITINHONHA,42.45,cfo,prata
+2026-12-15,origem,LASSANCE,12.762,cfo,nanica
+2026-12-15,origem,LASSANCE,77.2,cfo,prata
+2026-12-15,origem,MARILAC,42.0,cfo,prata
+2026-12-15,origem,MATIAS CARDOSO,24.04,cfo,nanica
+2026-12-15,origem,MATIAS CARDOSO,7.5,cfo,prata
+2026-12-15,origem,MONTES CLAROS,34.29,cfo,nanica
+2026-12-15,origem,MONTES CLAROS,34.29,cfoc,nanica
+2026-12-15,origem,NOVA PORTEIRINHA,25.0,cfo,nanica
+2026-12-15,origem,NOVA PORTEIRINHA,48.47,cfo,prata
+2026-12-15,origem,PARAOPEBA,75.0,cfo,nanica
+2026-12-15,origem,PARAOPEBA,45.0,cfo,prata
+2026-12-15,origem,PAULISTAS,1.6,cfo,nanica
+2026-12-15,origem,PAULISTAS,15.5,cfo,prata
+2026-12-15,origem,PEDRAS DE MARIA DA CRUZ,21.0,cfo,prata
+2026-12-15,origem,PIAU,3.0,cfo,nanica
+2026-12-15,origem,PIAU,10.0,cfo,outras
+2026-12-15,origem,PIAU,45.0,cfoc,nanica
+2026-12-15,origem,PIAU,2.5,cfoc,prata
+2026-12-15,origem,PIRANGUÇU,7.5,cfoc,nanica
+2026-12-15,origem,PIRANGUÇU,3.0,cfoc,prata
+2026-12-15,origem,PIRAPORA,74.84,cfo,prata
+2026-12-15,origem,RIBEIRÃO DAS NEVES,27.0,cfoc,prata
+2026-12-15,origem,SÃO FRANCISCO,16.5,cfo,prata
+2026-12-15,origem,UBERLÂNDIA,0.32,cfoc,nanica
+2026-12-15,origem,UBERLÂNDIA,0.216,cfoc,outras
+2026-12-15,origem,UBERLÂNDIA,0.8,cfoc,prata
+2026-12-15,origem,UNAÍ,3.06,cfo,prata
+2026-12-15,origem,VERDELÂNDIA,16.503,cfo,nanica
+2026-12-15,origem,VERDELÂNDIA,18.0,cfo,prata
+2026-12-15,origem,VÁRZEA DA PALMA,12.0,cfo,prata
+2026-12-16,destino,ALTEROSA,4.8,cfo,prata
+2026-12-16,destino,AMERICANA,12.75,cfo,prata
+2026-12-16,destino,APARECIDA DE GOIÂNIA,3.6,cfo,outras
+2026-12-16,destino,APARECIDA DE GOIÂNIA,10.8,cfo,prata
+2026-12-16,destino,ARAÇATUBA,4.5,cfo,prata
+2026-12-16,destino,BELO HORIZONTE,4.0,cfo,nanica
+2026-12-16,destino,BELO HORIZONTE,1.0,cfo,outras
+2026-12-16,destino,BELO HORIZONTE,10.0,cfo,prata
+2026-12-16,destino,BRASÍLIA,12.3,cfo,prata
+2026-12-16,destino,BRAZÓPOLIS,90.0,cfo,prata
+2026-12-16,destino,CAMBUÍ,2.4,cfo,prata
+2026-12-16,destino,CAMPINAS,100.209,cfo,nanica
+2026-12-16,destino,CAMPINAS,42.835,cfo,prata
+2026-12-16,destino,CAMPINAS,13.2,cfoc,nanica
+2026-12-16,destino,CAMPO GRANDE,65.16,cfo,nanica
+2026-12-16,destino,CAMPO GRANDE,3.1,cfo,prata
+2026-12-16,destino,CARATINGA,57.0,cfo,nanica
+2026-12-16,destino,CARATINGA,36.0,cfo,outras
+2026-12-16,destino,CARATINGA,47.0,cfo,prata
+2026-12-16,destino,CASSILÂNDIA,0.036,cfoc,outras
+2026-12-16,destino,CASSILÂNDIA,0.072,cfoc,prata
+2026-12-16,destino,CATALÃO,0.168,cfoc,nanica
+2026-12-16,destino,CATALÃO,0.216,cfoc,outras
+2026-12-16,destino,CATALÃO,0.144,cfoc,prata
+2026-12-16,destino,CHAPADÃO DO CÉU,0.018,cfoc,outras
+2026-12-16,destino,CHAPADÃO DO SUL,0.02,cfoc,nanica
+2026-12-16,destino,CHAPADÃO DO SUL,0.056,cfoc,outras
+2026-12-16,destino,CHAPADÃO DO SUL,0.162,cfoc,prata
+2026-12-16,destino,CONTAGEM,50.0,cfo,nanica
+2026-12-16,destino,CONTAGEM,119.8,cfo,prata
+2026-12-16,destino,CONTAGEM,36.0,cfoc,nanica
+2026-12-16,destino,CONTAGEM,19.0,cfoc,prata
+2026-12-16,destino,CUIABÁ,17.76,cfo,nanica
+2026-12-16,destino,CUIABÁ,4.536,cfo,prata
+2026-12-16,destino,DIVINÓPOLIS,9.75,cfo,prata
+2026-12-16,destino,DIVINÓPOLIS,10.5,cfoc,prata
+2026-12-16,destino,DOURADOS,25.0,ptv,nanica
+2026-12-16,destino,EMBU DAS ARTES,7.2,cfo,nanica
+2026-12-16,destino,FOZ DO IGUAÇU,10.716,cfo,prata
+2026-12-16,destino,GLÓRIA D'OESTE,15.0,cfo,nanica
+2026-12-16,destino,GOIÂNIA,18.9,cfo,prata
+2026-12-16,destino,GUARULHOS,16.5,cfo,nanica
+2026-12-16,destino,GUARULHOS,6.0,cfo,prata
+2026-12-16,destino,INOCÊNCIA,1.105,cfoc,nanica
+2026-12-16,destino,INOCÊNCIA,0.097,cfoc,outras
+2026-12-16,destino,INOCÊNCIA,0.592,cfoc,prata
+2026-12-16,destino,IPAMERI,0.036,cfoc,nanica
+2026-12-16,destino,IPAMERI,0.146,cfoc,outras
+2026-12-16,destino,IPAMERI,0.024,cfoc,prata
+2026-12-16,destino,ITAJUBÁ,2.5,cfoc,nanica
+2026-12-16,destino,ITAJUBÁ,2.0,cfoc,prata
+2026-12-16,destino,ITARIRI,15.63,cfo,nanica
+2026-12-16,destino,ITAÚNA,7.392,cfoc,prata
+2026-12-16,destino,ITUMBIARA,0.114,cfoc,nanica
+2026-12-16,destino,ITUMBIARA,0.15,cfoc,outras
+2026-12-16,destino,ITUMBIARA,0.594,cfoc,prata
+2026-12-16,destino,JAÚ,18.0,cfo,nanica
+2026-12-16,destino,JUIZ DE FORA,5.9,cfo,nanica
+2026-12-16,destino,JUIZ DE FORA,0.218,cfo,outras
+2026-12-16,destino,JUIZ DE FORA,22.3,cfo,prata
+2026-12-16,destino,JUNDIAÍ,52.2,cfo,nanica
+2026-12-16,destino,JUNDIAÍ,61.6,cfo,prata
+2026-12-16,destino,LONDRINA,22.04,cfo,nanica
+2026-12-16,destino,LONDRINA,0.84,cfo,prata
+2026-12-16,destino,MARINGÁ,77.6,cfo,nanica
+2026-12-16,destino,MINEIROS DO TIETÊ,25.08,cfo,nanica
+2026-12-16,destino,MONTES CLAROS,33.2,cfo,nanica
+2026-12-16,destino,MONTES CLAROS,30.416,cfo,prata
+2026-12-16,destino,NITERÓI,13.3,cfo,prata
+2026-12-16,destino,NOVA PORTEIRINHA,13.5,cfo,nanica
+2026-12-16,destino,NOVA UNIÃO,10.0,cfo,nanica
+2026-12-16,destino,NOVA UNIÃO,5.0,cfo,prata
+2026-12-16,destino,OSASCO,55.97,cfo,nanica
+2026-12-16,destino,OSASCO,24.495,cfo,prata
+2026-12-16,destino,PARANAÍBA,0.04,cfoc,outras
+2026-12-16,destino,PARANAÍBA,0.018,cfoc,prata
+2026-12-16,destino,PARAÍSO DAS ÁGUAS,0.12,cfoc,nanica
+2026-12-16,destino,PARAÍSO DAS ÁGUAS,0.036,cfoc,prata
+2026-12-16,destino,PETRÓPOLIS,5.0,cfo,prata
+2026-12-16,destino,PIRANGUÇU,3.64,cfo,nanica
+2026-12-16,destino,PIRANGUÇU,1.4,cfo,prata
+2026-12-16,destino,POUSO ALEGRE,30.0,cfoc,prata
+2026-12-16,destino,QUIRINÓPOLIS,0.162,cfoc,nanica
+2026-12-16,destino,QUIRINÓPOLIS,0.323,cfoc,outras
+2026-12-16,destino,QUIRINÓPOLIS,0.276,cfoc,prata
+2026-12-16,destino,RIBEIRÃO DAS NEVES,10.125,cfo,nanica
+2026-12-16,destino,RIBEIRÃO DAS NEVES,33.6,cfo,prata
+2026-12-16,destino,RIBEIRÃO PRETO,36.734,cfo,nanica
+2026-12-16,destino,RIBEIRÃO PRETO,7.95,cfo,prata
+2026-12-16,destino,RIO DE JANEIRO,137.82,cfo,prata
+2026-12-16,destino,RIO DE JANEIRO,13.52,cfoc,prata
+2026-12-16,destino,RIO VERDE,0.086,cfoc,nanica
+2026-12-16,destino,RIO VERDE,0.055,cfoc,outras
+2026-12-16,destino,RIO VERDE,0.126,cfoc,prata
+2026-12-16,destino,SANTO ANDRÉ,13.8,cfo,prata
+2026-12-16,destino,SANTO ANTÔNIO DO JARDIM,15.0,cfo,nanica
+2026-12-16,destino,SOROCABA,11.52,cfo,nanica
+2026-12-16,destino,SUMARÉ,12.0,cfoc,nanica
+2026-12-16,destino,SUZANO,11.488,cfo,prata
+2026-12-16,destino,SÃO BERNARDO DO CAMPO,21.0,cfo,nanica
+2026-12-16,destino,SÃO BERNARDO DO CAMPO,27.0,cfo,prata
+2026-12-16,destino,SÃO CAETANO DO SUL,7.425,cfo,nanica
+2026-12-16,destino,SÃO MATEUS,0.15,cfoc,prata
+2026-12-16,destino,SÃO PAULO,31.564,cfo,nanica
+2026-12-16,destino,SÃO PAULO,35.09,cfo,prata
+2026-12-16,destino,TABOÃO DA SERRA,6.567,cfo,prata
+2026-12-16,destino,TATUÍ,16.0,cfo,nanica
+2026-12-16,destino,TRÊS RIOS,1.47,cfo,nanica
+2026-12-16,destino,TRÊS RIOS,0.015,cfo,outras
+2026-12-16,destino,UBERLÂNDIA,43.0,cfo,nanica
+2026-12-16,destino,UBERLÂNDIA,62.0,cfo,outras
+2026-12-16,destino,UBERLÂNDIA,85.0,cfo,prata
+2026-12-16,destino,UBERLÂNDIA,5.0,cfoc,nanica
+2026-12-16,destino,UBERLÂNDIA,0.3,cfoc,outras
+2026-12-16,destino,UBERLÂNDIA,20.6,cfoc,prata
+2026-12-16,destino,VOLTA REDONDA,12.0,cfo,prata
+2026-12-16,destino,VÁRZEA PAULISTA,14.1,cfo,nanica
+2026-12-16,destino,VÁRZEA PAULISTA,13.5,ptv,nanica
+2026-12-16,origem,ARAÇUAÍ,48.8,cfo,prata
+2026-12-16,origem,BRAZÓPOLIS,90.0,cfo,prata
+2026-12-16,origem,BRAZÓPOLIS,30.0,cfoc,prata
+2026-12-16,origem,BUGRE,30.0,cfo,nanica
+2026-12-16,origem,BUGRE,30.0,cfo,prata
+2026-12-16,origem,BURITIZEIRO,6.9,cfo,prata
+2026-12-16,origem,CANÁPOLIS,15.0,cfo,outras
+2026-12-16,origem,CAPITÃO ENÉAS,27.0,cfo,nanica
+2026-12-16,origem,CAPITÃO ENÉAS,13.52,cfo,prata
+2026-12-16,origem,CENTRALINA,3.0,cfo,outras
+2026-12-16,origem,CONTAGEM,36.0,cfoc,nanica
+2026-12-16,origem,CONTAGEM,19.0,cfoc,prata
+2026-12-16,origem,CURVELO,10.0,cfo,nanica
+2026-12-16,origem,CURVELO,5.0,cfo,prata
+2026-12-16,origem,CÁSSIA,9.75,cfo,prata
+2026-12-16,origem,DELFINÓPOLIS,38.08,cfo,nanica
+2026-12-16,origem,DELFINÓPOLIS,0.218,cfo,outras
+2026-12-16,origem,DELFINÓPOLIS,170.771,cfo,prata
+2026-12-16,origem,DIVINÓPOLIS,10.5,cfoc,prata
+2026-12-16,origem,DOM CAVATI,15.0,cfo,prata
+2026-12-16,origem,ESPINOSA,43.0,cfo,prata
+2026-12-16,origem,ESTRELA DO SUL,2.0,cfo,prata
+2026-12-16,origem,FRANCISCO SÁ,17.76,cfo,nanica
+2026-12-16,origem,FRANCISCO SÁ,18.0,cfo,prata
+2026-12-16,origem,INDIANÓPOLIS,4.0,cfo,nanica
+2026-12-16,origem,INDIANÓPOLIS,10.0,cfo,prata
+2026-12-16,origem,INHAPIM,27.0,cfo,nanica
+2026-12-16,origem,INHAPIM,36.0,cfo,outras
+2026-12-16,origem,INHAPIM,2.0,cfo,prata
+2026-12-16,origem,IPATINGA,0.15,cfoc,prata
+2026-12-16,origem,ITAJUBÁ,2.0,cfoc,nanica
+2026-12-16,origem,ITAJUBÁ,1.5,cfoc,prata
+2026-12-16,origem,ITAOBIM,12.0,cfo,prata
+2026-12-16,origem,ITINGA,13.3,cfo,prata
+2026-12-16,origem,JANAÚBA,16.5,cfo,nanica
+2026-12-16,origem,JANAÚBA,32.0,cfo,prata
+2026-12-16,origem,JAÍBA,530.782,cfo,nanica
+2026-12-16,origem,JAÍBA,3.615,cfo,outras
+2026-12-16,origem,JAÍBA,58.087,cfo,prata
+2026-12-16,origem,JAÍBA,13.2,cfoc,nanica
+2026-12-16,origem,JAÍBA,25.0,ptv,nanica
+2026-12-16,origem,JEQUITINHONHA,39.8,cfo,prata
+2026-12-16,origem,LASSANCE,64.2,cfo,prata
+2026-12-16,origem,MANGA,30.58,cfo,nanica
+2026-12-16,origem,MARILAC,15.0,cfo,prata
+2026-12-16,origem,MATIAS CARDOSO,5.0,cfo,nanica
+2026-12-16,origem,MATIAS CARDOSO,22.0,cfo,prata
+2026-12-16,origem,MONTES CLAROS,26.7,cfo,nanica
+2026-12-16,origem,MONTES CLAROS,8.0,cfo,prata
+2026-12-16,origem,MONTES CLAROS,12.0,cfoc,nanica
+2026-12-16,origem,MONTES CLAROS,13.52,cfoc,prata
+2026-12-16,origem,NOVA PORTEIRINHA,73.025,cfo,prata
+2026-12-16,origem,NOVA PORTEIRINHA,13.5,ptv,nanica
+2026-12-16,origem,NOVA UNIÃO,15.0,cfo,nanica
+2026-12-16,origem,PAULISTAS,18.0,cfo,nanica
+2026-12-16,origem,PEQUI,4.0,cfo,nanica
+2026-12-16,origem,PEQUI,1.0,cfo,outras
+2026-12-16,origem,PEQUI,10.0,cfo,prata
+2026-12-16,origem,PIRANGUÇU,0.5,cfoc,nanica
+2026-12-16,origem,PIRANGUÇU,0.5,cfoc,prata
+2026-12-16,origem,PIRAPORA,14.925,cfo,nanica
+2026-12-16,origem,PIRAPORA,24.0,cfo,prata
+2026-12-16,origem,PIRAPORA,22.992,cfoc,prata
+2026-12-16,origem,SILVIANÓPOLIS,2.4,cfo,prata
+2026-12-16,origem,SÃO FRANCISCO,12.3,cfo,prata
+2026-12-16,origem,SÃO JOÃO DA PONTE,12.0,cfo,prata
+2026-12-16,origem,TOCANTINS,3.0,cfo,nanica
+2026-12-16,origem,TOCANTINS,2.0,cfo,prata
+2026-12-16,origem,UBERLÂNDIA,31.5,cfo,nanica
+2026-12-16,origem,UBERLÂNDIA,44.0,cfo,outras
+2026-12-16,origem,UBERLÂNDIA,73.0,cfo,prata
+2026-12-16,origem,UBERLÂNDIA,6.811,cfoc,nanica
+2026-12-16,origem,UBERLÂNDIA,1.437,cfoc,outras
+2026-12-16,origem,UBERLÂNDIA,7.044,cfoc,prata
+2026-12-16,origem,VERDELÂNDIA,16.5,cfo,nanica
+2026-12-16,origem,VERDELÂNDIA,7.0,cfo,prata
+2026-12-16,origem,VÁRZEA DA PALMA,7.2,cfo,nanica

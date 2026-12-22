@@ -36,6 +36,10 @@ CSV_MUNICIPIOS = Path(__file__).parent / "ima_ptv_banana_municipios.csv"
 # para o arquivo só mudar quando o IMA muda, e não a cada execução
 ESTADO_FONTE = Path(__file__).parent / "ima_fonte_estado.json"
 AVISO_MUDANCA = Path(__file__).parent / "mudanca_fonte.txt"
+# planilhas que não abriram: {url: nº de rodadas seguidas} — vira issue UMA vez, na 2ª
+ILEGIVEIS = Path(__file__).parent / "ima_planilhas_ilegiveis.json"
+AVISO_ILEGIVEIS = Path(__file__).parent / "planilhas_ilegiveis.txt"
+RODADAS_PARA_AVISAR = 2
 LIMITE_OBSOLESCENCIA_DIAS = 21
 # Maior carga rodoviária plausível por registro (bitrem ~37 t). Acima disso é erro de
 # digitação na fonte (kg no campo de toneladas — ex.: 24.450 "t" em 28/04/2026).
@@ -129,6 +133,12 @@ def listar_urls_planilhas():
 # ("dt_emissao", 10 colunas, com tp_documento_fundamento); e em 02-09/08/2026 a
 # VOLTA ao formato antigo. Formato velho ressuscita — nunca remover suporte.
 #
+# 4ª forma, em 11-13/05/2026 (.xls) e 19-22/03/2026 (.xlsx): data em TEXTO
+# "11/05/2026" e município com a UF no nome ("JAÍBA - MG"); no .xls, ainda, 5 linhas
+# de título e a carga na coluna "Quantidade". Como só a data ISO era reconhecida,
+# nenhuma linha tinha "cara de dado" e a planilha inteira ficava de fora: 3 dias de
+# maio sumiram da série até 22/12/2026.
+#
 # Ordem: NOME primeiro (barato e provado nas 3 formas); o que o nome não achar,
 # procura pela ASSINATURA DO CONTEÚDO, que sobrevive a renomeação de coluna.
 # Exceção deliberada: origem e destino NUNCA saem de palpite — as duas são nome
@@ -150,12 +160,36 @@ UNIDADES_CONHECIDAS = ("TONELADA", "QUILO", "UNIDADE", "DUZIA", "CAIXA", "KG")
 SERIAL_MIN, SERIAL_MAX = 43800.0, 49400.0
 
 
+UFS = ("AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO").split()
+_SUFIXO_UF = re.compile(r"\s+-\s+(?:" + "|".join(UFS) + r")$")
+
+
+def _data_br(v):
+    """"11/05/2026" (dia/mês/ano, texto, hora opcional) -> "2026-05-11"; senão None.
+
+    Título de período ("02/08/2026 A 09/08/2026") NÃO é data: viraria "1ª linha de dado".
+    """
+    m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?$", str(v).strip())
+    if not m:
+        return None
+    dia, mes, ano = map(int, m.groups())
+    try:
+        return datetime.date(ano, mes, dia).isoformat()
+    except ValueError:
+        return None
+
+
+def _sem_uf(nome):
+    """"JAÍBA - MG" -> "JAÍBA": o mesmo município não pode virar dois na série."""
+    return _SUFIXO_UF.sub("", str(nome or "").strip())
+
+
 def _parece_data(v):
     if isinstance(v, (datetime.datetime, datetime.date)):
         return True
     if isinstance(v, float) and SERIAL_MIN <= v <= SERIAL_MAX:
         return True
-    return bool(re.match(r"^\d{4}-\d{2}-\d{2}", str(v).strip()))
+    return bool(re.match(r"^\d{4}-\d{2}-\d{2}", str(v).strip())) or _data_br(v) is not None
 
 
 def _num(v):
@@ -262,6 +296,12 @@ def _mapear_colunas(linhas):
             if cel and reconhece(cel):
                 mapa[campo], metodos[campo] = j, "nome"
                 break
+    # "Quantidade" só vale como carga se não houver uma coluna chamada carga
+    if "carga" not in mapa:
+        for j, cel in enumerate(celulas):
+            if cel.startswith("quantidade"):
+                mapa["carga"], metodos["carga"] = j, "nome"
+                break
     for j, cel in enumerate(celulas):
         if "documento" in cel:
             mapa["documento"], metodos["documento"] = j, "nome"
@@ -315,6 +355,7 @@ def iterar_linhas_excel(conteudo, url, layout=None):
                          f"conteúdo — cabeçalho lido: {celulas}")
 
     ultima_col = max(mapa.values())
+    acima_do_teto = 0
     for row in linhas[idx_cab + 1:]:
         if len(row) <= ultima_col:
             continue
@@ -329,16 +370,22 @@ def iterar_linhas_excel(conteudo, url, layout=None):
             toneladas = float(row[mapa["carga"]])
         except (TypeError, ValueError):
             continue
-        if toneladas <= 0 or toneladas > MAX_T_POR_REGISTRO:
+        if toneladas > MAX_T_POR_REGISTRO:
+            acima_do_teto += 1
+            continue
+        if toneladas <= 0:
             continue
         if conv_data:
             data_s = conv_data(data_s)
-        data_iso = str(data_s)[:10]
+        data_iso = _data_br(data_s) or str(data_s)[:10]
         if not re.match(r"^\d{4}-\d{2}-\d{2}$", data_iso):
             continue
         documento = str(row[mapa["documento"]] or "").strip().lower() if "documento" in mapa else ""
-        yield (data_iso, str(origem).strip(), str(row[mapa["destino"]] or "").strip(),
+        yield (data_iso, _sem_uf(origem), _sem_uf(row[mapa["destino"]]),
                row[mapa["variedade"]], toneladas, documento)
+    if acima_do_teto:
+        print(f"  {acima_do_teto} linha(s) fora da conta: mais de {MAX_T_POR_REGISTRO:.0f} t "
+              f"numa carga só (parece quilo no campo de tonelada)")
 
 
 CONSEQUENCIA = {
@@ -406,6 +453,37 @@ def conferir_formato_da_fonte(layout):
         print(f"    {m}")
 
 
+def registrar_ilegiveis(falharam, lidas):
+    """Avisa UMA vez quando uma planilha que não é a mais nova segue sem abrir.
+
+    A mais nova já derruba a rodada (exit 1). As outras só deixavam uma linha no log:
+    a de 11-13/05 falhou calada por 7 meses. Só avisa na 2ª rodada seguida (a 1ª pode
+    ser download truncado) e não repete depois. Planilha que não foi tentada nesta
+    rodada (teto de tempo) mantém a contagem.
+    """
+    antes = {}
+    if ILEGIVEIS.exists():
+        try:
+            antes = json.loads(ILEGIVEIS.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            antes = {}
+    agora = {u: n for u, n in antes.items() if u not in lidas}
+    for u in falharam:
+        agora[u] = min(antes.get(u, 0) + 1, RODADAS_PARA_AVISAR + 1)
+    ILEGIVEIS.write_text(json.dumps(agora, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+                         encoding="utf-8")
+    avisar = [u for u in falharam if agora[u] == RODADAS_PARA_AVISAR]
+    if avisar:
+        AVISO_ILEGIVEIS.write_text("\n".join(
+            ["A coleta funcionou, mas estas planilhas do IMA não abriram em 2 rodadas "
+             "seguidas. **Os dias delas podem estar faltando na série** (boletim e página "
+             "Embarques).", ""]
+            + [f"- {u}\n  - erro: {falharam[u]}" for u in avisar]
+            + ["", "Acione o Claude com o link desta issue. Este aviso não se repete para "
+               "as mesmas planilhas."]), encoding="utf-8")
+        print(f"  ATENÇÃO: {len(avisar)} planilha(s) sem abrir há 2 rodadas — vira issue.")
+
+
 def coletar():
     urls = listar_urls_planilhas()
     if not urls:
@@ -417,6 +495,7 @@ def coletar():
     por_arquivo_data = defaultdict(list)
     layouts = {}
     falhas = 0
+    ilegiveis, lidas = {}, set()
     tentados = 0
     inicio = time.monotonic()
     for i, url in enumerate(urls):
@@ -444,9 +523,14 @@ def coletar():
             for data, regs in regs_arquivo.items():
                 por_arquivo_data[(i, data)].extend(regs)
             layouts[i] = layout
+            lidas.add(url)
             print(f"  ok: {url.rsplit('/', 3)[-3]}/{url.rsplit('/', 1)[-1]} — {n} registros")
         except Exception as e:  # noqa: BLE001 — arquivo individual não derruba a coleta
             falhas += 1
+            # rede fora do ar a próxima rodada resolve; 404 (link quebrado) não
+            passageira = isinstance(e, requests.RequestException) and _vale_repetir(e)
+            if i > 0 and not passageira:
+                ilegiveis[url] = str(e)[:300]
             print(f"  FALHA em {url}: {e}")
     if tentados and falhas == tentados:
         print("ERRO: todas as planilhas falharam.")
@@ -456,6 +540,7 @@ def coletar():
     # sai o dado do boletim de segunda. Comparar com outro daria alarme falso:
     # planilha velha tem formato velho, e a diferença não seria mudança do IMA.
     conferir_formato_da_fonte(layouts.get(0))
+    registrar_ilegiveis(ilegiveis, lidas)
 
     # para cada data, vale o arquivo com mais registros daquela data
     melhor = {}

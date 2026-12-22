@@ -217,6 +217,8 @@ class TestFormatosReais(unittest.TestCase):
                  mock.patch.object(c, "CSV_MUNICIPIOS", d / "mu.csv"), \
                  mock.patch.object(c, "ESTADO_FONTE", d / "es.json"), \
                  mock.patch.object(c, "AVISO_MUDANCA", d / "av.txt"), \
+                 mock.patch.object(c, "ILEGIVEIS", d / "il.json"), \
+                 mock.patch.object(c, "AVISO_ILEGIVEIS", d / "il.txt"), \
                  mock.patch.object(c, "listar_urls_planilhas",
                                    return_value=["https://ima/nova.xlsx", "https://ima/velha.xlsx"]), \
                  mock.patch.object(c, "get_com_retry", return_value=_resposta_ok()), \
@@ -237,6 +239,125 @@ class TestFormatosReais(unittest.TestCase):
         _, mapa, metodos, _ = c._mapear_colunas(_linhas(cab, *([linha] * 8)))
         self.assertIsNone(mapa, "sem prova de qual é a origem, tem que falhar alto")
         self.assertNotIn("origem", metodos)
+
+
+class TestQuartoFormato(unittest.TestCase):
+    """Data em texto DD/MM/AAAA e município com UF (11-13/05 e 19-22/03/2026)."""
+
+    FIXTURE = pathlib.Path(__file__).parent / "tests" / "fixtures" / "ima_ptv_2026-05-11a13.xls"
+
+    def test_planilha_real_de_11_a_13_de_maio(self):
+        layout = {}
+        regs = list(c.iterar_linhas_excel(self.FIXTURE.read_bytes(), "https://ima/2026.xls", layout))
+        self.assertEqual({r[0] for r in regs}, {"2026-05-11", "2026-05-12", "2026-05-13"})
+        self.assertEqual(layout["campos"], {k: "nome" for k in
+                         ("carga", "data", "destino", "origem", "unidade", "variedade")})
+        # gabarito contado direto na planilha, sem passar pelo coletor
+        import xlrd
+        folha = xlrd.open_workbook(file_contents=self.FIXTURE.read_bytes()).sheet_by_index(0)
+        crus = [folha.row_values(i) for i in range(6, folha.nrows)]
+        ton = [float(str(l[5]).replace(",", ".")) for l in crus if "TONELADA" in str(l[6])]
+        ton = [t for t in ton if 0 < t <= c.MAX_T_POR_REGISTRO]
+        self.assertEqual(len(regs), len(ton))
+        self.assertAlmostEqual(sum(r[4] for r in regs), sum(ton), places=6)
+        for r in regs:
+            self.assertNotRegex(r[1] + "|" + r[2], r" - [A-Z]{2}(\||$)")
+        self.assertIn("JAÍBA", {r[1] for r in regs})
+
+    def test_data_brasileira(self):
+        self.assertEqual(c._data_br("11/05/2026"), "2026-05-11", "dia/mês, nunca mês/dia")
+        self.assertEqual(c._data_br("19/03/2026 08:10"), "2026-03-19")
+        for ruim in ("31/02/2026", "05/13/2026", "11-05-2026 A 13-05-2026", "02/08/2026 A 09/08/2026",
+                     "11/05/2026 JAÍBA", "2026-05-11", "", None, 12.5):
+            self.assertIsNone(c._data_br(ruim), ruim)
+
+    def test_titulo_com_periodo_em_barras_nao_derruba_o_formato_antigo(self):
+        titulo = ["02/08/2026 A 09/08/2026"] + [None] * 9
+        _, mapa, _, _ = c._mapear_colunas(_linhas(titulo, CAB_ANTIGO, LINHA_ANTIGA, LINHA_ANTIGA))
+        self.assertIsNotNone(mapa)
+        self.assertEqual(mapa["origem"], 2)
+
+    def test_so_tira_uf_de_verdade_do_fim_do_nome(self):
+        self.assertEqual(c._sem_uf("JAÍBA - MG"), "JAÍBA")
+        self.assertEqual(c._sem_uf("MOGI-GUAÇU"), "MOGI-GUAÇU")
+        self.assertEqual(c._sem_uf("CIDADE - XX"), "CIDADE - XX")
+        self.assertEqual(c._sem_uf(None), "")
+
+    def test_quantidade_nao_toma_o_lugar_da_carga(self):
+        cab = ["Data de Emissão", "Município de origem", "Município de Destino", "Variedade",
+               "Quantidade", "Carga", "Unidade de medida"]
+        linha = ["19/03/2026", "JAÍBA - MG", "SÃO PAULO - SP", "PRATA", 700, 14.0, "TONELADA(S)"]
+        _, mapa, _, _ = c._mapear_colunas(_linhas(cab, linha))
+        self.assertEqual(mapa["carga"], 5)
+
+
+class TestPlanilhasIlegiveis(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        d = pathlib.Path(self.tmp.name)
+        for p in (mock.patch.object(c, "ILEGIVEIS", d / "il.json"),
+                  mock.patch.object(c, "AVISO_ILEGIVEIS", d / "il.txt")):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def _rodada(self, falharam=(), lidas=()):
+        """Devolve True se a rodada gerou aviso."""
+        c.AVISO_ILEGIVEIS.unlink(missing_ok=True)
+        with contextlib.redirect_stdout(io.StringIO()):
+            c.registrar_ilegiveis({u: "erro" for u in falharam}, set(lidas))
+        return c.AVISO_ILEGIVEIS.exists()
+
+    def test_avisa_uma_vez_na_segunda_rodada_seguida(self):
+        self.assertEqual([self._rodada(["u1"]) for _ in range(5)], [False, True, False, False, False])
+
+    def test_falha_passageira_nao_avisa(self):
+        self.assertFalse(self._rodada(["u1"]))
+        self.assertFalse(self._rodada([], ["u1"]))
+        self.assertFalse(self._rodada(["u1"]), "voltou a abrir: a conta recomeça")
+
+    def test_planilha_nova_ilegivel_avisa_mesmo_com_outra_ja_avisada(self):
+        self._rodada(["u1"]); self._rodada(["u1"])
+        self.assertFalse(self._rodada(["u1", "u2"]))
+        self.assertTrue(self._rodada(["u1", "u2"]))
+        self.assertNotIn("u1", c.AVISO_ILEGIVEIS.read_text(encoding="utf-8"))
+
+    def test_coletar_registra_so_o_que_a_proxima_rodada_nao_resolve(self):
+        """Ligação com coletar(): ilegível e 404 contam; rede fora do ar e a mais nova, não."""
+        hoje = datetime.date.today().isoformat()
+        sumiu = requests.exceptions.HTTPError("404", response=mock.Mock(status_code=404))
+        rede = requests.exceptions.ConnectTimeout("timeout")
+        urls = [f"https://ima/{n}.xlsx" for n in ("nova", "boa", "ilegivel", "sumiu", "rede")]
+
+        def baixar(url, *_a, **_k):
+            if "sumiu" in url:
+                raise sumiu
+            if "rede" in url:
+                raise rede
+            return _resposta_ok()
+
+        def parse(conteudo, url, layout=None):
+            if "ilegivel" in url or "nova" in url:
+                raise ValueError("não achei as colunas")
+            return iter([(hoje, "JAÍBA", "RIO DE JANEIRO", "PRATA ANÃ", 1.0, "cfo")])
+
+        d = pathlib.Path(self.tmp.name)
+        with mock.patch.object(c, "CSV_DIARIO", d / "di.csv"), \
+             mock.patch.object(c, "CSV_MUNICIPIOS", d / "mu.csv"), \
+             mock.patch.object(c, "ESTADO_FONTE", d / "es.json"), \
+             mock.patch.object(c, "AVISO_MUDANCA", d / "av.txt"), \
+             mock.patch.object(c, "listar_urls_planilhas", return_value=urls), \
+             mock.patch.object(c, "get_com_retry", side_effect=baixar), \
+             mock.patch.object(c, "iterar_linhas_excel", parse), \
+             contextlib.redirect_stdout(io.StringIO()):
+            c.coletar()
+        self.assertEqual(c.json.loads(c.ILEGIVEIS.read_text(encoding="utf-8")),
+                         {"https://ima/ilegivel.xlsx": 1, "https://ima/sumiu.xlsx": 1})
+
+    def test_nao_tentada_mantem_a_conta(self):
+        self._rodada(["u1"])
+        self.assertFalse(self._rodada())
+        self.assertTrue(self._rodada(["u1"]))
 
 
 class TestEstadoDaFonte(unittest.TestCase):
@@ -303,6 +424,8 @@ class TestTetoDeTempo(unittest.TestCase):
             mock.patch.object(c, "CSV_MUNICIPIOS", pathlib.Path(self.tmp.name) / "mun.csv"),
             mock.patch.object(c, "ESTADO_FONTE", pathlib.Path(self.tmp.name) / "estado.json"),
             mock.patch.object(c, "AVISO_MUDANCA", pathlib.Path(self.tmp.name) / "aviso.txt"),
+            mock.patch.object(c, "ILEGIVEIS", pathlib.Path(self.tmp.name) / "ilegiveis.json"),
+            mock.patch.object(c, "AVISO_ILEGIVEIS", pathlib.Path(self.tmp.name) / "ilegiveis.txt"),
             mock.patch.object(c, "iterar_linhas_excel",
                               lambda conteudo, url, layout=None: iter(um_registro)),
         ]

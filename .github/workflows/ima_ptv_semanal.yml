@@ -58,6 +58,20 @@ jobs:
             --title "IMA mudou o formato da planilha ($(date +%d/%m/%Y)) — dado entrou normalmente" \
             --body-file mudanca_fonte.txt
 
+      # Planilha antiga que não abre não derruba a coleta, mas o dia dela falta na
+      # série: a de 11-13/05/2026 ficou 7 meses só no log. Uma issue por planilha.
+      - name: Avisar se uma planilha antiga não abre
+        if: hashFiles('planilhas_ilegiveis.txt') != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create -R "$GITHUB_REPOSITORY" \
+            --title "IMA: planilha antiga não abre — dias faltando na série ($(date +%d/%m/%Y))" \
+            --body-file planilhas_ilegiveis.txt \
+            || { git checkout -- ima_planilhas_ilegiveis.json; exit 1; }
+          # (issue não abriu: a conta volta ao que era e a próxima rodada avisa)
+
       - name: Commitar série atualizada
         run: |
           git config user.name  "github-actions[bot]"
@@ -65,7 +79,7 @@ jobs:
           # -A com pathspec: o estado da fonte não é escrito quando a planilha mais
           # nova falha, e `git add` num caminho inexistente sai 128 sob `set -e`,
           # descartando os CSVs que as outras 33 planilhas já atualizaram
-          git add -A -- ima_ptv_banana_diario.csv ima_ptv_banana_municipios.csv ima_fonte_estado.json
+          git add -A -- ima_ptv_banana_diario.csv ima_ptv_banana_municipios.csv ima_fonte_estado.json ima_planilhas_ilegiveis.json
           if git diff --cached --quiet; then
             echo "Nada novo para commitar."
           else

@@ -8231,6 +8231,494 @@ data,papel,municipio,toneladas,documento,grupo
 2026-05-09,origem,UBERLÂNDIA,1.08,,nanica
 2026-05-09,origem,UBERLÂNDIA,0.17,,outras
 2026-05-09,origem,UBERLÂNDIA,0.432,,prata
+2026-05-11,destino,ALTEROSA,4.8,,prata
+2026-05-11,destino,ANDRADAS,15.0,,prata
+2026-05-11,destino,APARECIDA DE GOIÂNIA,0.9,,outras
+2026-05-11,destino,ARAÇATUBA,24.0,,nanica
+2026-05-11,destino,ARCOS,7.05,,prata
+2026-05-11,destino,BAURU,10.5,,prata
+2026-05-11,destino,BRASÍLIA,12.0,,prata
+2026-05-11,destino,BRAZÓPOLIS,16.4,,prata
+2026-05-11,destino,CAMPINAS,47.88,,nanica
+2026-05-11,destino,CAMPINAS,1.35,,outras
+2026-05-11,destino,CAMPINAS,34.88,,prata
+2026-05-11,destino,CAMPO GRANDE,63.74,,nanica
+2026-05-11,destino,CAMPO GRANDE,3.0,,prata
+2026-05-11,destino,CARIACICA,18.0,,prata
+2026-05-11,destino,CATALÃO,0.18,,nanica
+2026-05-11,destino,CATALÃO,0.802,,outras
+2026-05-11,destino,CATALÃO,0.33,,prata
+2026-05-11,destino,CONTAGEM,201.85,,nanica
+2026-05-11,destino,CONTAGEM,3.885,,outras
+2026-05-11,destino,CONTAGEM,252.17,,prata
+2026-05-11,destino,CRISTINA,19.0,,nanica
+2026-05-11,destino,CRISTINA,5.0,,outras
+2026-05-11,destino,CRISTINA,6.0,,prata
+2026-05-11,destino,CUIABÁ,32.56,,nanica
+2026-05-11,destino,CUIABÁ,7.44,,prata
+2026-05-11,destino,CUMARI,0.054,,outras
+2026-05-11,destino,DUQUE DE CAXIAS,8.0,,prata
+2026-05-11,destino,GOIÂNIA,2.0,,outras
+2026-05-11,destino,GOVERNADOR VALADARES,5.0,,nanica
+2026-05-11,destino,GOVERNADOR VALADARES,6.0,,outras
+2026-05-11,destino,GOVERNADOR VALADARES,4.0,,prata
+2026-05-11,destino,GUARULHOS,13.5,,nanica
+2026-05-11,destino,GUARULHOS,13.86,,prata
+2026-05-11,destino,ITAJUBÁ,3.0,,nanica
+2026-05-11,destino,ITAJUBÁ,2.5,,prata
+2026-05-11,destino,ITARIRI,13.95,,nanica
+2026-05-11,destino,ITARIRI,37.5,,prata
+2026-05-11,destino,ITUMBIARA,1.28,,outras
+2026-05-11,destino,JALES,13.5,,nanica
+2026-05-11,destino,JANAÚBA,70.02,,nanica
+2026-05-11,destino,JANAÚBA,10.0,,prata
+2026-05-11,destino,JUNDIAÍ,19.6,,nanica
+2026-05-11,destino,MARINGÁ,22.5,,nanica
+2026-05-11,destino,MIRACATU,11.3,,prata
+2026-05-11,destino,MIRADOURO,3.0,,prata
+2026-05-11,destino,MONTES CLAROS,1.5,,outras
+2026-05-11,destino,MONTES CLAROS,39.6,,prata
+2026-05-11,destino,NOVA UNIÃO,15.0,,prata
+2026-05-11,destino,OSASCO,53.42,,nanica
+2026-05-11,destino,OSASCO,0.65,,outras
+2026-05-11,destino,OSASCO,13.63,,prata
+2026-05-11,destino,PARAIBUNA,8.0,,nanica
+2026-05-11,destino,PATOS DE MINAS,5.0,,prata
+2026-05-11,destino,PEDRA AZUL,2.4,,prata
+2026-05-11,destino,PIRACICABA,15.0,,prata
+2026-05-11,destino,POUSO ALEGRE,0.48,,outras
+2026-05-11,destino,POUSO ALEGRE,11.7,,prata
+2026-05-11,destino,POÇOS DE CALDAS,2.5,,prata
+2026-05-11,destino,QUIRINÓPOLIS,0.848,,nanica
+2026-05-11,destino,QUIRINÓPOLIS,1.2,,prata
+2026-05-11,destino,RIBEIRÃO DAS NEVES,13.5,,nanica
+2026-05-11,destino,RIBEIRÃO DAS NEVES,22.5,,prata
+2026-05-11,destino,RIBEIRÃO PRETO,84.51,,nanica
+2026-05-11,destino,RIBEIRÃO PRETO,6.57,,prata
+2026-05-11,destino,RIO DE JANEIRO,134.54,,nanica
+2026-05-11,destino,RIO DE JANEIRO,318.1,,prata
+2026-05-11,destino,SANTA RITA DO SAPUCAÍ,2.0,,nanica
+2026-05-11,destino,SANTA RITA DO SAPUCAÍ,2.5,,prata
+2026-05-11,destino,SANTANA DE PIRAPAMA,10.0,,prata
+2026-05-11,destino,SEROPÉDICA,15.0,,prata
+2026-05-11,destino,SUMARÉ,7.8,,prata
+2026-05-11,destino,SÃO GONÇALO,6.0,,prata
+2026-05-11,destino,SÃO JOSÉ DO RIO PRETO,29.4,,nanica
+2026-05-11,destino,SÃO JOSÉ DO RIO PRETO,18.48,,prata
+2026-05-11,destino,SÃO JOSÉ DOS CAMPOS,9.0,,prata
+2026-05-11,destino,SÃO PAULO,8.0,,nanica
+2026-05-11,destino,SÃO PAULO,127.87,,prata
+2026-05-11,destino,TABOÃO DA SERRA,1.5,,outras
+2026-05-11,destino,TABOÃO DA SERRA,13.5,,prata
+2026-05-11,destino,TAUBATÉ,2.2,,nanica
+2026-05-11,destino,TAUBATÉ,15.39,,prata
+2026-05-11,destino,TOCANTINS,3.75,,nanica
+2026-05-11,destino,TOCANTINS,3.75,,prata
+2026-05-11,destino,TRÊS RIOS,0.015,,outras
+2026-05-11,destino,TRÊS RIOS,1.08,,prata
+2026-05-11,destino,UBERLÂNDIA,47.46,,nanica
+2026-05-11,destino,UBERLÂNDIA,29.86,,outras
+2026-05-11,destino,UBERLÂNDIA,98.46,,prata
+2026-05-11,destino,UBÁ,2.5,,nanica
+2026-05-11,destino,UBÁ,2.5,,outras
+2026-05-11,destino,UNAÍ,1.05,,nanica
+2026-05-11,destino,UNAÍ,1.2,,prata
+2026-05-11,destino,VITÓRIA DA CONQUISTA,0.75,,nanica
+2026-05-11,destino,VITÓRIA DA CONQUISTA,0.255,,outras
+2026-05-11,destino,VÁRZEA PAULISTA,55.68,,nanica
+2026-05-11,destino,VÁRZEA PAULISTA,8.25,,prata
+2026-05-11,origem,ANDRADAS,25.3,,prata
+2026-05-11,origem,ARAÇUAÍ,66.02,,prata
+2026-05-11,origem,BALDIM,6.0,,nanica
+2026-05-11,origem,BRAZÓPOLIS,2.2,,nanica
+2026-05-11,origem,BRAZÓPOLIS,4.4,,prata
+2026-05-11,origem,CAMPINA VERDE,3.885,,outras
+2026-05-11,origem,CANÁPOLIS,4.18,,outras
+2026-05-11,origem,CAPITÃO ENÉAS,12.03,,prata
+2026-05-11,origem,CLARO DOS POÇÕES,21.0,,prata
+2026-05-11,origem,CONTAGEM,19.0,,nanica
+2026-05-11,origem,CONTAGEM,15.0,,prata
+2026-05-11,origem,CORINTO,13.5,,nanica
+2026-05-11,origem,CRISTINA,19.0,,nanica
+2026-05-11,origem,CRISTINA,5.0,,outras
+2026-05-11,origem,CRISTINA,6.0,,prata
+2026-05-11,origem,CURVELO,15.0,,nanica
+2026-05-11,origem,CÁSSIA,38.21,,prata
+2026-05-11,origem,DELFINÓPOLIS,150.6,,prata
+2026-05-11,origem,ESPINOSA,15.0,,prata
+2026-05-11,origem,FRANCISCO SÁ,8.25,,nanica
+2026-05-11,origem,INHAPIM,5.0,,nanica
+2026-05-11,origem,INHAPIM,6.0,,outras
+2026-05-11,origem,INHAPIM,4.0,,prata
+2026-05-11,origem,ITACARAMBI,86.24,,nanica
+2026-05-11,origem,ITACARAMBI,2.165,,outras
+2026-05-11,origem,ITACARAMBI,18.31,,prata
+2026-05-11,origem,ITAJUBÁ,3.0,,nanica
+2026-05-11,origem,ITAJUBÁ,2.5,,prata
+2026-05-11,origem,JANAÚBA,39.1,,nanica
+2026-05-11,origem,JANAÚBA,84.95,,prata
+2026-05-11,origem,JAÍBA,575.41,,nanica
+2026-05-11,origem,JAÍBA,3.105,,outras
+2026-05-11,origem,JAÍBA,135.15,,prata
+2026-05-11,origem,JEQUITINHONHA,54.45,,prata
+2026-05-11,origem,LASSANCE,67.6,,prata
+2026-05-11,origem,MANGA,32.6,,nanica
+2026-05-11,origem,MARILAC,3.75,,nanica
+2026-05-11,origem,MARILAC,21.75,,prata
+2026-05-11,origem,MATIAS CARDOSO,70.3,,prata
+2026-05-11,origem,MONTES CLAROS,118.31,,prata
+2026-05-11,origem,NOVA PORTEIRINHA,30.8,,nanica
+2026-05-11,origem,NOVA PORTEIRINHA,59.05,,prata
+2026-05-11,origem,NOVA UNIÃO,63.0,,nanica
+2026-05-11,origem,NOVA UNIÃO,27.0,,prata
+2026-05-11,origem,PEDRALVA,8.0,,nanica
+2026-05-11,origem,PIAU,2.5,,nanica
+2026-05-11,origem,PIAU,2.5,,outras
+2026-05-11,origem,PIRAPORA,60.94,,prata
+2026-05-11,origem,POUSO ALEGRE,0.48,,outras
+2026-05-11,origem,POUSO ALEGRE,11.7,,prata
+2026-05-11,origem,RIBEIRÃO DAS NEVES,13.5,,nanica
+2026-05-11,origem,RIBEIRÃO DAS NEVES,13.95,,prata
+2026-05-11,origem,SANTA RITA DO SAPUCAÍ,2.0,,nanica
+2026-05-11,origem,SANTA RITA DO SAPUCAÍ,2.5,,prata
+2026-05-11,origem,SANTANA DE PIRAPAMA,10.0,,prata
+2026-05-11,origem,SÃO FRANCISCO,1.05,,nanica
+2026-05-11,origem,SÃO FRANCISCO,32.2,,prata
+2026-05-11,origem,UBERLÂNDIA,35.488,,nanica
+2026-05-11,origem,UBERLÂNDIA,30.716,,outras
+2026-05-11,origem,UBERLÂNDIA,93.99,,prata
+2026-05-11,origem,VERDELÂNDIA,13.5,,nanica
+2026-05-11,origem,VERDELÂNDIA,27.0,,prata
+2026-05-12,destino,ANDRADAS,15.0,,prata
+2026-05-12,destino,ARAÇATUBA,8.25,,prata
+2026-05-12,destino,ARCOS,16.5,,prata
+2026-05-12,destino,BARROSO,2.0,,nanica
+2026-05-12,destino,BARROSO,5.0,,prata
+2026-05-12,destino,BARUERI,4.5,,nanica
+2026-05-12,destino,BARUERI,8.57,,prata
+2026-05-12,destino,BRASÍLIA,4.0,,nanica
+2026-05-12,destino,BRASÍLIA,0.3,,outras
+2026-05-12,destino,BRASÍLIA,36.65,,prata
+2026-05-12,destino,BRAZÓPOLIS,7.0,,nanica
+2026-05-12,destino,BRAZÓPOLIS,12.0,,prata
+2026-05-12,destino,CAMPESTRE,1.1,,nanica
+2026-05-12,destino,CAMPESTRE,1.0,,prata
+2026-05-12,destino,CAMPINAS,11.88,,nanica
+2026-05-12,destino,CAMPINAS,26.95,,prata
+2026-05-12,destino,CAMPO GRANDE,18.24,,nanica
+2026-05-12,destino,CAMPO GRANDE,6.0,,prata
+2026-05-12,destino,CARATINGA,3.0,,outras
+2026-05-12,destino,CARATINGA,2.0,,prata
+2026-05-12,destino,CATALÃO,0.112,,nanica
+2026-05-12,destino,CATALÃO,0.292,,outras
+2026-05-12,destino,CATALÃO,0.128,,prata
+2026-05-12,destino,CAXAMBU,5.0,,nanica
+2026-05-12,destino,CAXAMBU,5.0,,prata
+2026-05-12,destino,CONTAGEM,254.75,,nanica
+2026-05-12,destino,CONTAGEM,21.2,,outras
+2026-05-12,destino,CONTAGEM,272.956,,prata
+2026-05-12,destino,CURVELO,2.25,,nanica
+2026-05-12,destino,CURVELO,4.23,,prata
+2026-05-12,destino,DIVINÓPOLIS,7.65,,prata
+2026-05-12,destino,DOURADOS,23.52,,nanica
+2026-05-12,destino,ESPÍRITO SANTO DO DOURADO,3.5,,prata
+2026-05-12,destino,FRANCA,28.0,,nanica
+2026-05-12,destino,GUARULHOS,13.5,,nanica
+2026-05-12,destino,GUARULHOS,13.86,,prata
+2026-05-12,destino,ICONHA,9.0,,prata
+2026-05-12,destino,IPAMERI,0.064,,nanica
+2026-05-12,destino,IPAMERI,0.216,,outras
+2026-05-12,destino,IPAMERI,0.064,,prata
+2026-05-12,destino,ITAJUBÁ,5.3,,nanica
+2026-05-12,destino,ITAJUBÁ,5.3,,prata
+2026-05-12,destino,ITAMOGI,2.28,,prata
+2026-05-12,destino,ITAPERUNA,0.5,,nanica
+2026-05-12,destino,ITAPERUNA,0.5,,prata
+2026-05-12,destino,ITARIRI,18.0,,nanica
+2026-05-12,destino,ITARIRI,10.0,,prata
+2026-05-12,destino,ITUIUTABA,3.2,,outras
+2026-05-12,destino,ITUMBIARA,0.54,,outras
+2026-05-12,destino,JACAREÍ,5.74,,prata
+2026-05-12,destino,JANAÚBA,23.52,,nanica
+2026-05-12,destino,JANAÚBA,10.0,,prata
+2026-05-12,destino,JUNDIAÍ,36.8,,nanica
+2026-05-12,destino,JUNDIAÍ,25.3,,prata
+2026-05-12,destino,LIMEIRA,11.1,,nanica
+2026-05-12,destino,MARINGÁ,22.9,,nanica
+2026-05-12,destino,MIRACATU,12.48,,prata
+2026-05-12,destino,MONTES CLAROS,16.38,,nanica
+2026-05-12,destino,MONTES CLAROS,1.5,,outras
+2026-05-12,destino,MONTES CLAROS DE GOIÁS,8.1,,prata
+2026-05-12,destino,NITERÓI,10.0,,prata
+2026-05-12,destino,OSASCO,33.8,,nanica
+2026-05-12,destino,OSASCO,13.5,,prata
+2026-05-12,destino,PARAIBUNA,10.8,,nanica
+2026-05-12,destino,PARAOPEBA,5.0,,nanica
+2026-05-12,destino,PATOS DE MINAS,5.0,,outras
+2026-05-12,destino,PEDRALVA,49.0,,nanica
+2026-05-12,destino,PEDRALVA,25.0,,prata
+2026-05-12,destino,PIAU,10.0,,nanica
+2026-05-12,destino,PIAU,5.0,,prata
+2026-05-12,destino,POUSO ALEGRE,6.0,,nanica
+2026-05-12,destino,QUIRINÓPOLIS,0.08,,nanica
+2026-05-12,destino,QUIRINÓPOLIS,0.162,,outras
+2026-05-12,destino,QUIRINÓPOLIS,0.096,,prata
+2026-05-12,destino,RESENDE,0.4,,nanica
+2026-05-12,destino,RIBEIRÃO PRETO,90.26,,nanica
+2026-05-12,destino,RIBEIRÃO PRETO,10.08,,prata
+2026-05-12,destino,RIO DE JANEIRO,47.59,,nanica
+2026-05-12,destino,RIO DE JANEIRO,4.0,,outras
+2026-05-12,destino,RIO DE JANEIRO,375.74,,prata
+2026-05-12,destino,SANTA RITA DO PASSA QUATRO,7.5,,prata
+2026-05-12,destino,SANTO ANDRÉ,13.8,,prata
+2026-05-12,destino,SILVIANÓPOLIS,4.64,,prata
+2026-05-12,destino,SUZANO,11.52,,prata
+2026-05-12,destino,SÃO BERNARDO DO CAMPO,23.1,,nanica
+2026-05-12,destino,SÃO BERNARDO DO CAMPO,13.5,,prata
+2026-05-12,destino,SÃO CAETANO DO SUL,12.75,,prata
+2026-05-12,destino,SÃO JOSÉ DO RIO PRETO,36.03,,nanica
+2026-05-12,destino,SÃO JOSÉ DOS CAMPOS,20.0,,prata
+2026-05-12,destino,SÃO PAULO,54.35,,nanica
+2026-05-12,destino,SÃO PAULO,1.26,,outras
+2026-05-12,destino,SÃO PAULO,127.81,,prata
+2026-05-12,destino,TABOÃO DA SERRA,10.0,,prata
+2026-05-12,destino,TAQUARAÇU DE MINAS,27.0,,nanica
+2026-05-12,destino,TAUBATÉ,7.7,,nanica
+2026-05-12,destino,TAUBATÉ,6.4,,prata
+2026-05-12,destino,TRÊS CORAÇÕES,77.32,,prata
+2026-05-12,destino,TRÊS RIOS,0.015,,outras
+2026-05-12,destino,TRÊS RIOS,1.44,,prata
+2026-05-12,destino,UBERLÂNDIA,32.94,,nanica
+2026-05-12,destino,UBERLÂNDIA,94.2,,outras
+2026-05-12,destino,UBERLÂNDIA,70.54,,prata
+2026-05-12,destino,VARGINHA,4.0,,prata
+2026-05-12,destino,VOLTA REDONDA,3.2,,nanica
+2026-05-12,destino,VOLTA REDONDA,11.0,,prata
+2026-05-12,destino,VÁRZEA PAULISTA,18.0,,nanica
+2026-05-12,origem,ARAÇUAÍ,3.5,,nanica
+2026-05-12,origem,ARAÇUAÍ,73.8,,prata
+2026-05-12,origem,ARCOS,16.5,,prata
+2026-05-12,origem,BELO HORIZONTE,24.5,,nanica
+2026-05-12,origem,BELO HORIZONTE,3.505,,outras
+2026-05-12,origem,BELO HORIZONTE,23.9,,prata
+2026-05-12,origem,BRAZÓPOLIS,9.2,,nanica
+2026-05-12,origem,BRAZÓPOLIS,12.4,,prata
+2026-05-12,origem,CAMPESTRE,1.1,,nanica
+2026-05-12,origem,CAMPESTRE,1.0,,prata
+2026-05-12,origem,CANÁPOLIS,5.2,,outras
+2026-05-12,origem,CAPITÃO ENÉAS,2.7,,nanica
+2026-05-12,origem,CAPITÃO ENÉAS,37.1,,prata
+2026-05-12,origem,CARANGOLA,0.5,,nanica
+2026-05-12,origem,CARANGOLA,0.5,,prata
+2026-05-12,origem,CARATINGA,3.0,,outras
+2026-05-12,origem,CARATINGA,2.0,,prata
+2026-05-12,origem,CONGONHAL,10.8,,nanica
+2026-05-12,origem,CONTAGEM,132.0,,nanica
+2026-05-12,origem,CONTAGEM,1.695,,outras
+2026-05-12,origem,CONTAGEM,189.806,,prata
+2026-05-12,origem,CRISTINA,0.4,,nanica
+2026-05-12,origem,CURVELO,15.0,,nanica
+2026-05-12,origem,CÁSSIA,29.1,,prata
+2026-05-12,origem,DELFINÓPOLIS,2.0,,nanica
+2026-05-12,origem,DELFINÓPOLIS,203.14,,prata
+2026-05-12,origem,DESTERRO DO MELO,2.0,,nanica
+2026-05-12,origem,DESTERRO DO MELO,5.0,,prata
+2026-05-12,origem,ESPÍRITO SANTO DO DOURADO,3.5,,prata
+2026-05-12,origem,FRANCISCO SÁ,7.0,,prata
+2026-05-12,origem,INHAPIM,15.0,,outras
+2026-05-12,origem,ITACARAMBI,67.02,,nanica
+2026-05-12,origem,ITACARAMBI,1.815,,outras
+2026-05-12,origem,ITACARAMBI,21.99,,prata
+2026-05-12,origem,JACINTO,12.0,,prata
+2026-05-12,origem,JANAÚBA,34.0,,prata
+2026-05-12,origem,JAÍBA,517.13,,nanica
+2026-05-12,origem,JAÍBA,1.26,,outras
+2026-05-12,origem,JAÍBA,50.72,,prata
+2026-05-12,origem,JEQUITINHONHA,10.8,,prata
+2026-05-12,origem,LAGOA FORMOSA,5.0,,outras
+2026-05-12,origem,LASSANCE,2.25,,nanica
+2026-05-12,origem,LASSANCE,66.48,,prata
+2026-05-12,origem,MANGA,46.62,,nanica
+2026-05-12,origem,MARILAC,40.8,,prata
+2026-05-12,origem,MATIAS CARDOSO,11.15,,nanica
+2026-05-12,origem,MATIAS CARDOSO,36.57,,prata
+2026-05-12,origem,MOGI MIRIM,4.0,,prata
+2026-05-12,origem,MONTES CLAROS,2.7,,nanica
+2026-05-12,origem,MONTES CLAROS,21.1,,prata
+2026-05-12,origem,NOVA PORTEIRINHA,151.5,,prata
+2026-05-12,origem,NOVA UNIÃO,7.5,,nanica
+2026-05-12,origem,NOVA UNIÃO,7.5,,prata
+2026-05-12,origem,PARAOPEBA,5.0,,nanica
+2026-05-12,origem,PAULISTAS,1.95,,nanica
+2026-05-12,origem,PAULISTAS,15.27,,prata
+2026-05-12,origem,PEDRALVA,26.2,,nanica
+2026-05-12,origem,PEDRALVA,38.6,,prata
+2026-05-12,origem,PEDRAS DE MARIA DA CRUZ,16.0,,prata
+2026-05-12,origem,PIAU,13.0,,nanica
+2026-05-12,origem,PIAU,4.0,,outras
+2026-05-12,origem,PIAU,5.0,,prata
+2026-05-12,origem,PIRANGUÇU,4.8,,nanica
+2026-05-12,origem,PIRANGUÇU,2.3,,prata
+2026-05-12,origem,PIRAPORA,82.75,,prata
+2026-05-12,origem,SÃO FRANCISCO,47.5,,prata
+2026-05-12,origem,SÃO JOSÉ DO ALEGRE,7.0,,nanica
+2026-05-12,origem,TOCANTINS,1.0,,outras
+2026-05-12,origem,UBERLÂNDIA,30.196,,nanica
+2026-05-12,origem,UBERLÂNDIA,93.41,,outras
+2026-05-12,origem,UBERLÂNDIA,32.788,,prata
+2026-05-12,origem,VERDELÂNDIA,18.45,,nanica
+2026-05-12,origem,VERDELÂNDIA,55.23,,prata
+2026-05-12,origem,VÁRZEA DA PALMA,1.0,,nanica
+2026-05-12,origem,VÁRZEA DA PALMA,8.0,,prata
+2026-05-13,destino,APARECIDA DE GOIÂNIA,4.32,,outras
+2026-05-13,destino,APARECIDA DE GOIÂNIA,15.9,,prata
+2026-05-13,destino,CACHOEIRA PAULISTA,0.8,,nanica
+2026-05-13,destino,CACHOEIRA PAULISTA,0.8,,prata
+2026-05-13,destino,CAETANÓPOLIS,7.0,,outras
+2026-05-13,destino,CAETANÓPOLIS,2.0,,prata
+2026-05-13,destino,CAIEIRAS,13.0,,nanica
+2026-05-13,destino,CAIEIRAS,3.5,,prata
+2026-05-13,destino,CAMBUÍ,2.8,,prata
+2026-05-13,destino,CAMPINAS,81.44,,nanica
+2026-05-13,destino,CAMPINAS,37.55,,prata
+2026-05-13,destino,CAMPO GRANDE,38.56,,nanica
+2026-05-13,destino,CAMPO GRANDE,7.4,,outras
+2026-05-13,destino,CAPELINHA,7.6,,prata
+2026-05-13,destino,CASSILÂNDIA,0.018,,prata
+2026-05-13,destino,CHAPADÃO DO CÉU,0.06,,nanica
+2026-05-13,destino,CHAPADÃO DO CÉU,0.018,,prata
+2026-05-13,destino,CHAPADÃO DO SUL,0.23,,nanica
+2026-05-13,destino,CHAPADÃO DO SUL,0.11,,outras
+2026-05-13,destino,CHAPADÃO DO SUL,0.3,,prata
+2026-05-13,destino,CONTAGEM,114.8,,nanica
+2026-05-13,destino,CONTAGEM,4.5,,outras
+2026-05-13,destino,CONTAGEM,119.6,,prata
+2026-05-13,destino,COSMÓPOLIS,3.6,,nanica
+2026-05-13,destino,COSMÓPOLIS,5.85,,prata
+2026-05-13,destino,COSTA RICA,0.057,,nanica
+2026-05-13,destino,COSTA RICA,0.018,,outras
+2026-05-13,destino,EXTREMA,5.0,,nanica
+2026-05-13,destino,EXTREMA,8.58,,prata
+2026-05-13,destino,GOVERNADOR VALADARES,5.0,,outras
+2026-05-13,destino,GUARULHOS,13.5,,prata
+2026-05-13,destino,INOCÊNCIA,0.855,,nanica
+2026-05-13,destino,INOCÊNCIA,0.092,,outras
+2026-05-13,destino,INOCÊNCIA,1.129,,prata
+2026-05-13,destino,ITARIRI,14.0,,nanica
+2026-05-13,destino,ITUMBIARA,0.352,,nanica
+2026-05-13,destino,ITUMBIARA,0.205,,outras
+2026-05-13,destino,ITUMBIARA,0.324,,prata
+2026-05-13,destino,JANAÚBA,61.64,,nanica
+2026-05-13,destino,JANAÚBA,27.25,,prata
+2026-05-13,destino,JAÚ,22.65,,nanica
+2026-05-13,destino,JUIZ DE FORA,3.75,,nanica
+2026-05-13,destino,JUIZ DE FORA,5.75,,prata
+2026-05-13,destino,JUNDIAÍ,16.0,,nanica
+2026-05-13,destino,JUNDIAÍ,11.3,,prata
+2026-05-13,destino,LORENA,0.8,,nanica
+2026-05-13,destino,LORENA,0.8,,prata
+2026-05-13,destino,MARINGÁ,39.8,,nanica
+2026-05-13,destino,MINEIROS DO TIETÊ,25.05,,nanica
+2026-05-13,destino,MOGI DAS CRUZES,14.4,,prata
+2026-05-13,destino,MONTE SANTO DE MINAS,0.99,,prata
+2026-05-13,destino,MONTES CLAROS,2.25,,outras
+2026-05-13,destino,MONTES CLAROS,20.03,,prata
+2026-05-13,destino,NITERÓI,22.0,,prata
+2026-05-13,destino,NOVA PORTEIRINHA,18.5,,prata
+2026-05-13,destino,OSASCO,13.5,,prata
+2026-05-13,destino,PARAIBUNA,10.8,,nanica
+2026-05-13,destino,PARANAÍBA,0.04,,outras
+2026-05-13,destino,PARANAÍBA,0.018,,prata
+2026-05-13,destino,PARAÍSO DAS ÁGUAS,0.06,,nanica
+2026-05-13,destino,PARAÍSO DAS ÁGUAS,0.038,,outras
+2026-05-13,destino,PETRÓPOLIS,5.25,,prata
+2026-05-13,destino,PIAU,15.0,,nanica
+2026-05-13,destino,PIRAPORA,30.0,,prata
+2026-05-13,destino,PONTA PORÃ,21.0,,nanica
+2026-05-13,destino,QUIRINÓPOLIS,0.38,,nanica
+2026-05-13,destino,QUIRINÓPOLIS,0.045,,outras
+2026-05-13,destino,QUIRINÓPOLIS,0.108,,prata
+2026-05-13,destino,RIBEIRÃO DAS NEVES,12.3,,prata
+2026-05-13,destino,RIBEIRÃO PRETO,78.83,,nanica
+2026-05-13,destino,RIO DE JANEIRO,0.75,,nanica
+2026-05-13,destino,RIO DE JANEIRO,0.81,,outras
+2026-05-13,destino,RIO DE JANEIRO,132.7,,prata
+2026-05-13,destino,RIO VERDE,0.228,,nanica
+2026-05-13,destino,RIO VERDE,0.053,,outras
+2026-05-13,destino,RIO VERDE,0.126,,prata
+2026-05-13,destino,SANTO ANTÔNIO DO JARDIM,15.0,,nanica
+2026-05-13,destino,SEROPÉDICA,20.0,,prata
+2026-05-13,destino,SÃO BERNARDO DO CAMPO,21.0,,nanica
+2026-05-13,destino,SÃO BERNARDO DO CAMPO,13.5,,prata
+2026-05-13,destino,SÃO FRANCISCO,6.0,,nanica
+2026-05-13,destino,SÃO FRANCISCO,3.0,,prata
+2026-05-13,destino,SÃO GONÇALO,6.0,,prata
+2026-05-13,destino,SÃO JOSÉ DO RIO PRETO,12.0,,nanica
+2026-05-13,destino,SÃO MATEUS,0.06,,prata
+2026-05-13,destino,SÃO PAULO,0.3,,outras
+2026-05-13,destino,SÃO PAULO,21.06,,prata
+2026-05-13,destino,TABOÃO DA SERRA,9.52,,prata
+2026-05-13,destino,TAQUARAÇU DE MINAS,15.0,,prata
+2026-05-13,destino,TAUBATÉ,2.0,,nanica
+2026-05-13,destino,TAUBATÉ,4.0,,prata
+2026-05-13,destino,TRÊS RIOS,10.0,,nanica
+2026-05-13,destino,TRÊS RIOS,0.03,,outras
+2026-05-13,destino,TRÊS RIOS,2.4,,prata
+2026-05-13,destino,UBERLÂNDIA,53.9,,nanica
+2026-05-13,destino,UBERLÂNDIA,5.5,,outras
+2026-05-13,destino,UBERLÂNDIA,55.03,,prata
+2026-05-13,destino,VITÓRIA DA CONQUISTA,0.75,,nanica
+2026-05-13,destino,VITÓRIA DA CONQUISTA,0.255,,outras
+2026-05-13,destino,VÁRZEA PAULISTA,27.6,,nanica
+2026-05-13,origem,ARAÇUAÍ,53.0,,prata
+2026-05-13,origem,BRAZÓPOLIS,14.4,,nanica
+2026-05-13,origem,BRAZÓPOLIS,5.6,,prata
+2026-05-13,origem,BURITIZEIRO,8.9,,prata
+2026-05-13,origem,CAETANÓPOLIS,7.0,,outras
+2026-05-13,origem,CAETANÓPOLIS,2.0,,prata
+2026-05-13,origem,CAPITÃO ENÉAS,13.5,,nanica
+2026-05-13,origem,CAPITÃO ENÉAS,13.0,,prata
+2026-05-13,origem,CÁSSIA,13.5,,prata
+2026-05-13,origem,DELFINÓPOLIS,3.6,,nanica
+2026-05-13,origem,DELFINÓPOLIS,78.74,,prata
+2026-05-13,origem,ESPINOSA,43.0,,prata
+2026-05-13,origem,FRANCISCO SÁ,23.0,,prata
+2026-05-13,origem,IGARAPÉ,15.0,,nanica
+2026-05-13,origem,IGARAPÉ,3.0,,outras
+2026-05-13,origem,IMBÉ DE MINAS,5.0,,outras
+2026-05-13,origem,INDIANÓPOLIS,21.6,,nanica
+2026-05-13,origem,INDIANÓPOLIS,13.33,,prata
+2026-05-13,origem,IPATINGA,0.06,,prata
+2026-05-13,origem,ITACARAMBI,29.75,,nanica
+2026-05-13,origem,ITACARAMBI,3.09,,outras
+2026-05-13,origem,ITACARAMBI,26.13,,prata
+2026-05-13,origem,ITAJUBÁ,5.0,,nanica
+2026-05-13,origem,ITAJUBÁ,8.58,,prata
+2026-05-13,origem,JANAÚBA,5.0,,nanica
+2026-05-13,origem,JANAÚBA,65.25,,prata
+2026-05-13,origem,JAÍBA,437.71,,nanica
+2026-05-13,origem,JAÍBA,13.475,,outras
+2026-05-13,origem,JAÍBA,94.92,,prata
+2026-05-13,origem,LASSANCE,35.79,,nanica
+2026-05-13,origem,LASSANCE,10.8,,prata
+2026-05-13,origem,MANGA,31.12,,nanica
+2026-05-13,origem,MARILAC,15.0,,prata
+2026-05-13,origem,MATIAS CARDOSO,36.0,,prata
+2026-05-13,origem,MONTES CLAROS,14.85,,prata
+2026-05-13,origem,NOVA PORTEIRINHA,3.0,,nanica
+2026-05-13,origem,NOVA PORTEIRINHA,23.5,,prata
+2026-05-13,origem,NOVA UNIÃO,45.0,,nanica
+2026-05-13,origem,PIAU,19.0,,nanica
+2026-05-13,origem,PIRAPORA,63.3,,prata
+2026-05-13,origem,SILVIANÓPOLIS,2.8,,prata
+2026-05-13,origem,TOCANTINS,3.75,,nanica
+2026-05-13,origem,TOCANTINS,3.75,,prata
+2026-05-13,origem,UBERLÂNDIA,34.522,,nanica
+2026-05-13,origem,UBERLÂNDIA,6.101,,outras
+2026-05-13,origem,UBERLÂNDIA,31.741,,prata
+2026-05-13,origem,VERDELÂNDIA,0.3,,outras
+2026-05-13,origem,VERDELÂNDIA,28.06,,prata
+2026-05-13,origem,VÁRZEA DA PALMA,5.25,,prata
 2026-05-14,destino,ARAÇATUBA,24.0,,nanica
 2026-05-14,destino,ARCOS,9.45,,prata
 2026-05-14,destino,BOTELHOS,9.0,,prata
